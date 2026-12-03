@@ -8,7 +8,7 @@ PyCharm 插件：**Islands 窗口 UI + Xcode 27.2 编辑器配色**。
 
 | 项目 | 值 |
 | --- | --- |
-| 插件包 | `../dist/xcode-theme-pycharm-plugin-1.0.0.zip` |
+| 插件包 | `../dist/xcode-theme-pycharm-plugin-1.0.1.zip` |
 | 要求 | PyCharm 2026.3（build 263，Islands UI） |
 | UI 主题 | `Islands Light (xcode-theme)` / `Islands Dark (xcode-theme)` |
 | 编辑器方案 | `xcode-theme Light` / `xcode-theme Dark` |
@@ -19,10 +19,12 @@ PyCharm 插件：**Islands 窗口 UI + Xcode 27.2 编辑器配色**。
 
 ### 安装
 
-1. 下载 `../dist/xcode-theme-pycharm-plugin-1.0.0.zip`。
+1. 下载 `../dist/xcode-theme-pycharm-plugin-1.0.1.zip`。
 2. 打开 **Settings / Preferences** → **Plugins**。
 3. 点击右上角齿轮 → **Install Plugin from Disk...**，选择该 ZIP。
-4. 重启 PyCharm。
+4. 如果 IDE 提示“无法加载插件描述符”，改用同目录的
+   `../dist/xcode-theme-pycharm-plugin-1.0.1.jar` 安装。
+5. 重启 PyCharm。
 5. 打开 **Settings → Appearance & Behavior → Appearance**，在 **Theme**
    中选择：
    - `Islands Light (xcode-theme)`

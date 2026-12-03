@@ -466,11 +466,16 @@ def validate_pycharm_plugin() -> str | None:
         check(False, "missing PyCharm plugin ZIP")
         return None
     path = candidates[-1]
+    jar_path = path.with_suffix(".jar")
+    check(jar_path.is_file(), f"{path.name}: missing standalone JAR fallback")
+    if jar_path.is_file():
+        with zipfile.ZipFile(jar_path) as jar:
+            check("META-INF/plugin.xml" in jar.namelist(), f"{jar_path.name}: missing plugin descriptor")
     with zipfile.ZipFile(path) as zf:
         names = set(zf.namelist())
-        check("lib/xcode-theme-pycharm.jar" in names, f"{path.name}: missing plugin JAR")
-        check("LICENSE" in names, f"{path.name}: missing LICENSE")
-        jar_bytes = zf.read("lib/xcode-theme-pycharm.jar")
+        check("xcode-theme/lib/xcode-theme-pycharm.jar" in names, f"{path.name}: missing plugin JAR")
+        check("xcode-theme/LICENSE" in names, f"{path.name}: missing LICENSE")
+        jar_bytes = zf.read("xcode-theme/lib/xcode-theme-pycharm.jar")
 
     with zipfile.ZipFile(io.BytesIO(jar_bytes)) as jar:
         entries = set(jar.namelist())
@@ -488,7 +493,7 @@ def validate_pycharm_plugin() -> str | None:
         check(descriptor.tag == "idea-plugin", f"{path.name}: invalid plugin descriptor")
         check(descriptor.findtext("id") == "com.zhengzongwei.xcode-theme", f"{path.name}: invalid plugin id")
         check(descriptor.findtext("name") == "xcode-theme", f"{path.name}: invalid plugin name")
-        check(descriptor.findtext("version") == "1.0.0", f"{path.name}: invalid plugin version")
+        check(descriptor.findtext("version") == "1.0.1", f"{path.name}: invalid plugin version")
         idea_version = descriptor.find("idea-version")
         check(idea_version is not None and idea_version.get("since-build") == "263", f"{path.name}: invalid idea-version")
 

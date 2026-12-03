@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PYCHARM_DIR = ROOT / "pycharm"
 PLUGIN_DIR = ROOT / "pycharm-plugin"
 DIST_DIR = ROOT / "dist"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 THEMES = (
     {
@@ -90,8 +90,18 @@ def main() -> int:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     out = DIST_DIR / f"xcode-theme-pycharm-plugin-{VERSION}.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
-        write_zip_entry(zf, "lib/xcode-theme-pycharm.jar", jar_buffer.read_bytes())
-        write_zip_entry(zf, "LICENSE", (ROOT / "LICENSE").read_bytes())
+        # JetBrains expects a plugin directory at the archive root.
+        write_zip_entry(
+            zf,
+            "xcode-theme/lib/xcode-theme-pycharm.jar",
+            jar_buffer.read_bytes(),
+        )
+        write_zip_entry(zf, "xcode-theme/LICENSE", (ROOT / "LICENSE").read_bytes())
+
+    # Also ship the bare plugin JAR: "Install Plugin from Disk" accepts both
+    # ZIP and JAR, and the JAR is a useful fallback for older installers.
+    jar_out = DIST_DIR / f"xcode-theme-pycharm-plugin-{VERSION}.jar"
+    jar_out.write_bytes(jar_buffer.read_bytes())
 
     jar_buffer.unlink(missing_ok=True)
     print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.1f} KiB)")

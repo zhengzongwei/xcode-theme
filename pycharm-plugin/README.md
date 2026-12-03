@@ -14,8 +14,10 @@ descriptors that inherit the built-in Islands themes via `parentTheme`, and
 packages them:
 
 ```text
-dist/xcode-theme-pycharm-plugin-1.0.0.zip
-└── lib/xcode-theme-pycharm.jar
+dist/xcode-theme-pycharm-plugin-1.0.1.zip
+└── xcode-theme/
+    ├── lib/xcode-theme-pycharm.jar
+    └── LICENSE
     ├── META-INF/plugin.xml
     ├── META-INF/pluginIcon.svg
     ├── colorSchemes/xcode-theme-light.xml
@@ -27,7 +29,7 @@ dist/xcode-theme-pycharm-plugin-1.0.0.zip
 ## Install
 
 PyCharm → Settings → Plugins → gear → **Install Plugin from Disk...** →
-select the ZIP → restart → **Appearance** → Theme →
+select the ZIP (or the `.jar` fallback) → restart → **Appearance** → Theme →
 `Islands Light (xcode-theme)` / `Islands Dark (xcode-theme)`.
 
 ## Notes

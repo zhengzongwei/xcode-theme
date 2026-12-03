@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.zhengzongwei.xcode-theme</id>
   <name>xcode-theme</name>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <vendor>zhengzongwei</vendor>
   <category>UI</category>
   <idea-version since-build="263" until-build="263.*" />
@@ -27,6 +27,11 @@
   ]]></description>
 
   <change-notes><![CDATA[
+    <p><b>1.0.1</b></p>
+    <ul>
+      <li>Fix the plugin archive layout (wrap lib/ in the plugin directory).</li>
+      <li>Ship a bare JAR as a fallback for Install Plugin from Disk.</li>
+    </ul>
     <p><b>1.0.0</b></p>
     <ul>
       <li>Initial release.</li>
