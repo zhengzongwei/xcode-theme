@@ -4,13 +4,16 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
-VSCODE_UI_PATH = ROOT / "palette" / "vscode-2026-ui.json"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vscode_theme import _mode_palette  # noqa: E402
 OUT_DIR = ROOT / "preview"
 
 CANVAS_W, CANVAS_H = 1680, 1080
@@ -144,10 +147,10 @@ def load_palette() -> dict:
     return json.loads(PALETTE_PATH.read_text())
 
 
-def theme_colors(mode: str, palette: dict, vscode_ui: dict) -> dict[str, str]:
+def theme_colors(mode: str, palette: dict) -> dict[str, str]:
     theme = palette["themes"][mode]
     roles = theme["roles"]
-    ui = vscode_ui[mode]
+    ui = _mode_palette(mode)
     if mode == "light":
         line_number = "#97979C"
         line_number_active = "#3A3A3C"
@@ -169,13 +172,13 @@ def theme_colors(mode: str, palette: dict, vscode_ui: dict) -> dict[str, str]:
         "attribute": roles["attribute"],
         "current": theme["editor"]["currentLine"],
         "selection": theme["editor"]["selection"],
-        "chrome": ui.get("titleBar.activeBackground", ui.get("sideBar.background", "#FFFFFF")),
-        "status": ui.get("statusBar.background", ui.get("sideBar.background", "#FFFFFF")),
-        "border": ui.get("sideBar.border", ui.get("titleBar.border", "#E5E5E5")),
-        "titleFg": ui.get("sideBar.foreground", ui.get("foreground", "#202020")),
-        "muted": ui.get("statusBar.foreground", ui.get("descriptionForeground", "#606060")),
+        "chrome": ui["titlebar"],
+        "status": ui["status"],
+        "border": ui["border"],
+        "titleFg": ui["fg"],
+        "muted": ui["muted"],
         "subtle": line_number,
-        "accent": ui.get("editorCursor.foreground", ui.get("foreground", "#202020")),
+        "accent": ui["accent"],
         "lineNumberActive": line_number_active,
     }
 
@@ -241,9 +244,8 @@ def draw_window(
     y: int,
     mode: str,
     palette: dict,
-    vscode_ui: dict,
 ) -> None:
-    colors = theme_colors(mode, palette, vscode_ui)
+    colors = theme_colors(mode, palette)
     code_font = font(CODE_FONT_SIZE)
     code_bold = font(CODE_FONT_SIZE, bold=True)
     ui_font = font(13)
@@ -402,7 +404,7 @@ def draw_window(
     )
 
 
-def make_overview(palette: dict, vscode_ui: dict) -> Image.Image:
+def make_overview(palette: dict) -> Image.Image:
     canvas = background()
     draw = ImageDraw.Draw(canvas)
     heading_font = font(30, bold=True)
@@ -418,18 +420,18 @@ def make_overview(palette: dict, vscode_ui: dict) -> Image.Image:
     )
     draw.text(
         (CANVAS_W / 2, 76),
-        "Xcode code colors  ·  VS Code 2026 UI  ·  PyCharm",
+        "Xcode code colors  ·  Xcode-style workbench  ·  PyCharm",
         font=sub_font,
         fill=(96, 98, 106),
         anchor="mm",
     )
 
-    draw_window(canvas, WIN_X[0], WIN_Y, "light", palette, vscode_ui)
-    draw_window(canvas, WIN_X[1], WIN_Y, "dark", palette, vscode_ui)
+    draw_window(canvas, WIN_X[0], WIN_Y, "light", palette)
+    draw_window(canvas, WIN_X[1], WIN_Y, "dark", palette)
 
     draw.text(
         (CANVAS_W / 2, 1038),
-        "Code: Xcode 27.2 (27B52)  ·  UI: VS Code 1.149 2026 Light / Dark",
+        "Code: Xcode 27.2 (27B52)  ·  UI: Xcode-style light / dark",
         font=footer_font,
         fill=(110, 112, 120),
         anchor="mm",
@@ -439,9 +441,8 @@ def make_overview(palette: dict, vscode_ui: dict) -> Image.Image:
 
 def main() -> None:
     palette = load_palette()
-    vscode_ui = json.loads(VSCODE_UI_PATH.read_text())
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    overview = make_overview(palette, vscode_ui)
+    overview = make_overview(palette)
     overview.save(OUT_DIR / "overview.png", optimize=True)
     overview.crop((20, 94, 850, 1022)).save(OUT_DIR / "light.png", optimize=True)
     overview.crop((830, 94, 1660, 1022)).save(OUT_DIR / "dark.png", optimize=True)

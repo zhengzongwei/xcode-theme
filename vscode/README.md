@@ -1,13 +1,12 @@
 # xcode-theme for VS Code
 
 非官方主题。代码配色直接提取自 **Xcode 27.2 (27B52)** 自带的
-`Default (Light)` / `Default (Dark)`；窗口 UI 使用 VS Code 内置
-`2026 Light` / `2026 Dark` 的配色，因此侧边栏、标题栏、状态栏等保持
-VS Code 原生观感，而编辑器内部是 Xcode 的代码色。
+`Default (Light)` / `Default (Dark)`；侧边栏、工具栏、状态栏、标签栏和
+列表选中色也按 Xcode 的暖灰色调实现，整体向 Xcode 界面靠拢。
 
 ![xcode-theme](images/overview.png)
 
-VS Code 1.149 实机截图（2026 Light UI + Xcode Light 代码色）：
+VS Code 1.149 实机截图（Xcode 风格 UI + Xcode Light 代码色）：
 
 ![VS Code 实机截图](images/vscode-light.png)
 
@@ -24,11 +23,11 @@ VS Code 1.149 实机截图（2026 Light UI + Xcode Light 代码色）：
 
 ```bash
 # 在项目根目录执行
-code --install-extension dist/xcode-theme-1.2.0.vsix
+code --install-extension dist/xcode-theme-1.3.0.vsix
 ```
 
 也可以在 VS Code 的扩展面板右上角 `...` → **Install from VSIX...** 选择
-`dist/xcode-theme-1.2.0.vsix`。
+`dist/xcode-theme-1.3.0.vsix`。
 
 > 1.2.0 起扩展 ID 是 `zhengzongwei.xcode-theme`。如果安装过旧版
 > `zhengzongwei.xcode-27-theme`，请先卸载旧扩展再安装，避免两个扩展并存。
@@ -79,8 +78,8 @@ code --install-extension dist/xcode-theme-1.2.0.vsix
 | 宏 / 预处理 | `#643820` | `#FD8F3F` |
 | 链接 | `#0E0EFF` | `#5482FF` |
 
-上表是**代码区域**的颜色。VS Code 2026 UI 的侧边栏、标题栏、状态栏、
-面板等颜色来自项目根目录的 `palette/vscode-2026-ui.json`。
+上表是**代码区域**的颜色。侧边栏、标题栏、状态栏、标签栏和列表选中色
+按 Xcode 的暖灰色调定义，代码和 UI 都向 Xcode 靠拢。
 
 ## 覆盖范围
 
@@ -90,10 +89,12 @@ code --install-extension dist/xcode-theme-1.2.0.vsix
 - **语义高亮**：为 `namespace`、`type`、`class`、`function`、`method`、
   `variable`、`property`、`keyword`、`decorator` 等语义 token 提供了颜色，
   并区分系统库符号（`defaultLibrary`）。
-- **VS Code UI**：侧边栏、标题栏、状态栏、活动栏、标签页、面板、列表、
-  输入框、通知等使用 VS Code 2026 Light/Dark 的原生配色。
+- **Xcode 风格工作台**：侧边栏、活动栏、标题栏、状态栏、标签栏、面板和
+  列表选中色使用 Xcode 的暖灰色调（`#EEECEA` / `#F7F5F3` / `#F2F0EE`，
+  暗色 `#252527` / `#2B2B2E`）。
 - **编辑器与终端**：背景、选区、当前行、行号、缩进线、终端 ANSI 色来自 Xcode；
-  Diff、Git 装饰、Minimap、Breadcrumbs、Peek View、Suggest Widget 使用 2026 样式。
+  Diff、Git 装饰、Minimap、Breadcrumbs、Peek View、Suggest Widget 使用同一套
+  暖灰/深色中性色。
 - **Markdown**：标题加粗、行内代码、引用、链接、Diff 标记。
 
 ## 设计说明
@@ -104,10 +105,9 @@ code --install-extension dist/xcode-theme-1.2.0.vsix
 - **系统符号 vs 项目符号**：Xcode 用紫色系区分类似 `String`、`print` 这样的
   SDK 符号，用青绿色表示用户代码里的类型/函数/变量；主题保留了这一层次。
 - **注释不斜体**：Xcode 默认注释是正体，主题没有额外加斜体。
-- **UI 用 VS Code 2026，代码用 Xcode**：Xcode 的窗口 chrome 由 AppKit 绘制，
-  无法直接复用到 VS Code；因此工作台采用 VS Code 内置 2026 主题的 UI 颜色，
-  编辑器表面与语法颜色则保留 Xcode 调色板。标签页/面包屑/Minimap 等与编辑器
-  相邻的背景会跟随 Xcode 背景，避免出现断层。
+- **UI 与代码都向 Xcode 靠拢**：侧边栏、工具栏、状态栏、标签栏和列表选中色
+  按 Xcode 27.2 亮色界面取样并映射到 VS Code；暗色使用对应的深色中性色。
+  Xcode 的侧边栏是半透明材质，VS Code 侧栏只能使用实色，所以会缺少壁纸透色。
 - **字体不绑定**：主题不控制字体。推荐 `SF Mono` 或 `Menlo`，13px，行高 1.1，
   最接近 Xcode 默认观感。
 
@@ -116,9 +116,8 @@ code --install-extension dist/xcode-theme-1.2.0.vsix
 项目根目录提供了一套可复现的生成流程：
 
 ```bash
-python3 scripts/extract_palette.py     # 从本机 Xcode 重新提取代码 palette
-python3 scripts/extract_vscode_ui.py   # 从本机 VS Code 重新提取 2026 UI palette
-python3 scripts/build.py               # 生成 VS Code 主题与 PyCharm 配色
+python3 scripts/extract_palette.py   # 从本机 Xcode 重新提取代码 palette
+python3 scripts/build.py             # 生成 VS Code 主题与 PyCharm 配色
 python3 scripts/package_vsix.py      # 打包 .vsix
 python3 scripts/validate.py          # 校验颜色、JSON、XML、VSIX
 ```

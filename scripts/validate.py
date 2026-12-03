@@ -14,7 +14,6 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
 VSCODE_DIR = ROOT / "vscode"
-VSCODE_UI_PATH = ROOT / "palette" / "vscode-2026-ui.json"
 PYCHARM_DIR = ROOT / "pycharm"
 DIST_DIR = ROOT / "dist"
 
@@ -97,33 +96,7 @@ def validate_palette() -> dict:
     return palette
 
 
-def validate_vscode_ui() -> dict:
-    ui = load_json_strict(VSCODE_UI_PATH)
-    meta = ui.get("meta", {})
-    check(meta.get("name") == "VS Code 2026 UI", "VS Code UI palette must come from the 2026 themes")
-    check(bool(meta.get("vscodeVersion")), "VS Code UI palette is missing its version")
-    for mode in ("light", "dark"):
-        colors = ui.get(mode, {})
-        check(len(colors) > 300, f"VS Code UI palette {mode} has too few colours")
-        for key, value in colors.items():
-            check(
-                isinstance(value, str) and HEX_COLOR.match(value) is not None,
-                f"invalid VS Code UI colour {mode}/{key}={value!r}",
-            )
-        for required in (
-            "sideBar.background",
-            "activityBar.background",
-            "titleBar.activeBackground",
-            "statusBar.background",
-            "panel.background",
-            "tab.inactiveBackground",
-            "focusBorder",
-        ):
-            check(required in colors, f"VS Code UI palette {mode} is missing {required}")
-    return ui
-
-
-def validate_vscode(palette: dict, vscode_ui: dict) -> tuple[int, int]:
+def validate_vscode(palette: dict) -> tuple[int, int]:
     theme_count = 0
     rule_count = 0
     for mode, label in (("light", "Light"), ("dark", "Dark")):
@@ -186,17 +159,32 @@ def validate_vscode(palette: dict, vscode_ui: dict) -> tuple[int, int]:
             colors.get("terminal.background") == palette["themes"][mode]["editor"]["background"],
             f"{path.name}: terminal.background must match the Xcode editor background",
         )
-        for ui_key in (
-            "sideBar.background",
-            "activityBar.background",
-            "titleBar.activeBackground",
-            "statusBar.background",
-            "panel.background",
-            "tab.inactiveBackground",
-        ):
+        expected_ui = {
+            "light": {
+                "sideBar.background": "#EEECEA",
+                "activityBar.background": "#EEECEA",
+                "titleBar.activeBackground": "#F7F5F3",
+                "statusBar.background": "#F2F0EE",
+                "panel.background": "#F7F5F3",
+                "tab.inactiveBackground": "#E9E6E3",
+                "list.activeSelectionBackground": "#D9D6D2",
+                "focusBorder": "#007AFF",
+            },
+            "dark": {
+                "sideBar.background": "#252527",
+                "activityBar.background": "#252527",
+                "titleBar.activeBackground": "#2B2B2E",
+                "statusBar.background": "#252527",
+                "panel.background": "#252527",
+                "tab.inactiveBackground": "#232325",
+                "list.activeSelectionBackground": "#3A3A3C",
+                "focusBorder": "#0A84FF",
+            },
+        }
+        for ui_key, expected in expected_ui[mode].items():
             check(
-                colors.get(ui_key) == vscode_ui[mode].get(ui_key),
-                f"{path.name}: {ui_key} must come from the VS Code 2026 UI",
+                colors.get(ui_key) == expected,
+                f"{path.name}: {ui_key} is {colors.get(ui_key)!r}, expected Xcode-style {expected}",
             )
 
         token_colors = theme.get("tokenColors", [])
@@ -461,8 +449,7 @@ def validate_pycharm_zip() -> str | None:
 
 def main() -> int:
     palette = validate_palette()
-    vscode_ui = validate_vscode_ui()
-    theme_count, rule_count = validate_vscode(palette, vscode_ui)
+    theme_count, rule_count = validate_vscode(palette)
     package_themes = validate_package()
     scheme_count, attribute_count = validate_icls(palette)
     vsix = validate_vsix()
@@ -476,8 +463,8 @@ def main() -> int:
 
     print(f"Palette : Xcode {palette['meta']['xcodeVersion']} ({palette['meta']['xcodeBuild']})")
     print(
-        f"VS Code : {theme_count} themes, {rule_count} token rules, {package_themes} contributed; "
-        f"UI from VS Code {vscode_ui['meta']['vscodeVersion']}"
+        f"VS Code : {theme_count} themes, {rule_count} token rules, "
+        f"{package_themes} contributed; Xcode-style workbench"
     )
     print(f"PyCharm : {scheme_count} schemes, {attribute_count} attributes")
     if vsix:
