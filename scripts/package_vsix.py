@@ -77,7 +77,7 @@ def sync_preview_images() -> None:
     """Copy preview PNGs into the extension so the packaged README renders."""
     target = EXT_DIR / "images"
     target.mkdir(parents=True, exist_ok=True)
-    for name in ("overview.png", "light.png", "dark.png", "vscode-light.png"):
+    for name in ("overview.png", "light.png", "dark.png", "vscode-light.png", "vscode-dark.png"):
         source = PREVIEW_DIR / name
         if source.is_file():
             shutil.copy2(source, target / name)

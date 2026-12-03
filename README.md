@@ -11,9 +11,11 @@
 
 ![xcode-theme 预览](preview/overview.png)
 
-VS Code 1.149 实机效果（2026 Light UI + Xcode Light 代码色）：
+VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 
-![VS Code 实机截图](preview/vscode-light.png)
+| Light | Dark |
+| --- | --- |
+| ![VS Code Light](preview/vscode-light.png) | ![VS Code Dark](preview/vscode-dark.png) |
 
 ## 特性
 
@@ -33,8 +35,8 @@ VS Code 1.149 实机效果（2026 Light UI + Xcode Light 代码色）：
 
 | 平台 | 文件 | 安装方式 |
 | --- | --- | --- |
-| VS Code | `dist/xcode-theme-1.4.0.vsix` | 扩展面板 → `...` → *Install from VSIX* |
-| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.4.0.vsix` |
+| VS Code | `dist/xcode-theme-1.4.1.vsix` | 扩展面板 → `...` → *Install from VSIX* |
+| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.4.1.vsix` |
 | PyCharm（打包） | `dist/xcode-theme-pycharm.zip` | 解压后按下方说明导入 |
 | PyCharm | `pycharm/xcode-theme Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
 | PyCharm | `pycharm/xcode-theme Dark.icls` | 同上 |

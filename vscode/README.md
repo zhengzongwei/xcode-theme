@@ -7,9 +7,11 @@ VS Code 原生观感，而编辑器内部是 Xcode 的代码色。
 
 ![xcode-theme](images/overview.png)
 
-VS Code 1.149 实机截图（2026 Light UI + Xcode Light 代码色）：
+VS Code 1.149 实机截图（2026 Light/Dark UI + Xcode 代码色）：
 
-![VS Code 实机截图](images/vscode-light.png)
+| Light | Dark |
+| --- | --- |
+| ![VS Code Light](images/vscode-light.png) | ![VS Code Dark](images/vscode-dark.png) |
 
 ## 包含主题
 
@@ -24,11 +26,11 @@ VS Code 1.149 实机截图（2026 Light UI + Xcode Light 代码色）：
 
 ```bash
 # 在项目根目录执行
-code --install-extension dist/xcode-theme-1.4.0.vsix
+code --install-extension dist/xcode-theme-1.4.1.vsix
 ```
 
 也可以在 VS Code 的扩展面板右上角 `...` → **Install from VSIX...** 选择
-`dist/xcode-theme-1.4.0.vsix`。
+`dist/xcode-theme-1.4.1.vsix`。
 
 > 1.2.0 起扩展 ID 是 `zhengzongwei.xcode-theme`。如果安装过旧版
 > `zhengzongwei.xcode-27-theme`，请先卸载旧扩展再安装，避免两个扩展并存。

@@ -2,7 +2,7 @@
   "name": "xcode-theme",
   "displayName": "xcode-theme",
   "description": "Unofficial Xcode 27.2 code colors with VS Code 2026 Light/Dark UI.",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "publisher": "zhengzongwei",
   "license": "MIT",
   "engines": {
