@@ -1,0 +1,45 @@
+<idea-plugin>
+  <id>com.zhengzongwei.xcode-theme</id>
+  <name>xcode-theme</name>
+  <version>1.0.0</version>
+  <vendor>zhengzongwei</vendor>
+  <category>UI</category>
+  <idea-version since-build="263" until-build="263.*" />
+
+  <depends>com.intellij.modules.lang</depends>
+
+  <description><![CDATA[
+    <p><b>Islands + Xcode colors</b></p>
+    <p>
+      Adds two UI themes derived from JetBrains <b>Islands</b>:
+      <b>Islands Light (xcode-theme)</b> and <b>Islands Dark (xcode-theme)</b>.
+      Selecting either theme automatically applies the bundled
+      <b>xcode-theme</b> editor color scheme, so the IDE chrome keeps the
+      Islands look while the editor uses Xcode 27.2 colors.
+    </p>
+    <p>
+      The editor palettes are extracted from Xcode 27.2 (27B52)
+      <code>Default (Light)</code> / <code>Default (Dark)</code>.
+      The UI themes reference PyCharm's built-in Islands themes through
+      <code>parentTheme</code>; no JetBrains theme assets are bundled.
+    </p>
+    <p>Unofficial project; not affiliated with Apple or JetBrains.</p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <p><b>1.0.0</b></p>
+    <ul>
+      <li>Initial release.</li>
+      <li>Islands Light (xcode-theme) and Islands Dark (xcode-theme) UI themes.</li>
+      <li>Bundled Xcode 27.2 light/dark editor color schemes.</li>
+    </ul>
+  ]]></change-notes>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <bundledColorScheme id="xcode-theme Light" path="/colorSchemes/xcode-theme-light" />
+    <bundledColorScheme id="xcode-theme Dark" path="/colorSchemes/xcode-theme-dark" />
+
+    <themeProvider id="xcode-theme.islands.light" path="/themes/xcode-theme-islands-light.theme.json" targetUi="islands" />
+    <themeProvider id="xcode-theme.islands.dark" path="/themes/xcode-theme-islands-dark.theme.json" targetUi="islands" />
+  </extensions>
+</idea-plugin>

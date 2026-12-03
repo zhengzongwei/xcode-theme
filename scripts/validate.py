@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import re
 import sys
@@ -459,6 +460,76 @@ def validate_pycharm_zip() -> str | None:
     return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
 
 
+def validate_pycharm_plugin() -> str | None:
+    candidates = sorted(DIST_DIR.glob("xcode-theme-pycharm-plugin-*.zip"))
+    if not candidates:
+        check(False, "missing PyCharm plugin ZIP")
+        return None
+    path = candidates[-1]
+    with zipfile.ZipFile(path) as zf:
+        names = set(zf.namelist())
+        check("lib/xcode-theme-pycharm.jar" in names, f"{path.name}: missing plugin JAR")
+        check("LICENSE" in names, f"{path.name}: missing LICENSE")
+        jar_bytes = zf.read("lib/xcode-theme-pycharm.jar")
+
+    with zipfile.ZipFile(io.BytesIO(jar_bytes)) as jar:
+        entries = set(jar.namelist())
+        for required in (
+            "META-INF/plugin.xml",
+            "META-INF/pluginIcon.svg",
+            "colorSchemes/xcode-theme-light.xml",
+            "colorSchemes/xcode-theme-dark.xml",
+            "themes/xcode-theme-islands-light.theme.json",
+            "themes/xcode-theme-islands-dark.theme.json",
+        ):
+            check(required in entries, f"{path.name}: missing {required}")
+
+        descriptor = ET.fromstring(jar.read("META-INF/plugin.xml"))
+        check(descriptor.tag == "idea-plugin", f"{path.name}: invalid plugin descriptor")
+        check(descriptor.findtext("id") == "com.zhengzongwei.xcode-theme", f"{path.name}: invalid plugin id")
+        check(descriptor.findtext("name") == "xcode-theme", f"{path.name}: invalid plugin name")
+        check(descriptor.findtext("version") == "1.0.0", f"{path.name}: invalid plugin version")
+        idea_version = descriptor.find("idea-version")
+        check(idea_version is not None and idea_version.get("since-build") == "263", f"{path.name}: invalid idea-version")
+
+        schemes: set[str] = set()
+        for exp in descriptor.iter():
+            if exp.tag != "bundledColorScheme":
+                continue
+            scheme_id = exp.get("id", "")
+            scheme_path = exp.get("path", "")
+            schemes.add(scheme_id)
+            scheme_entry = scheme_path.removeprefix("/") + ".xml"
+            check(scheme_entry in entries, f"{path.name}: missing scheme {scheme_entry}")
+            if scheme_entry in entries:
+                scheme_root = ET.fromstring(jar.read(scheme_entry))
+                check(
+                    scheme_root.get("name") == scheme_id,
+                    f"{path.name}: scheme id {scheme_id!r} != name {scheme_root.get('name')!r}",
+                )
+        check(schemes == {"xcode-theme Light", "xcode-theme Dark"}, f"{path.name}: unexpected bundled schemes")
+
+        themes = []
+        for exp in descriptor.iter():
+            if exp.tag != "themeProvider":
+                continue
+            theme_path = exp.get("path", "").removeprefix("/")
+            check(theme_path in entries, f"{path.name}: missing theme {theme_path}")
+            check(exp.get("targetUi") == "islands", f"{path.name}: theme must target the Islands UI")
+            if theme_path in entries:
+                themes.append((theme_path, json.loads(jar.read(theme_path))))
+        check(len(themes) == 2, f"{path.name}: expected two UI themes")
+        for theme_path, theme in themes:
+            mode = "light" if "light" in theme_path else "dark"
+            expected_parent = "Islands Light" if mode == "light" else "Islands Dark"
+            expected_scheme = f"xcode-theme {'Light' if mode == 'light' else 'Dark'}"
+            check(theme.get("dark") is (mode == "dark"), f"{path.name}: wrong dark flag for {mode}")
+            check(theme.get("parentTheme") == expected_parent, f"{path.name}: wrong parent theme for {mode}")
+            check(theme.get("editorScheme") == expected_scheme, f"{path.name}: wrong editor scheme for {mode}")
+            check(theme.get("name", "").endswith("(xcode-theme)"), f"{path.name}: wrong theme name for {mode}")
+    return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
+
+
 def main() -> int:
     palette = validate_palette()
     vscode_ui = validate_vscode_ui()
@@ -467,6 +538,7 @@ def main() -> int:
     scheme_count, attribute_count = validate_icls(palette)
     vsix = validate_vsix()
     pycharm_zip = validate_pycharm_zip()
+    pycharm_plugin = validate_pycharm_plugin()
 
     if errors:
         print(f"FAILED with {len(errors)} error(s):")
@@ -484,6 +556,8 @@ def main() -> int:
         print(f"VSIX    : {vsix}")
     if pycharm_zip:
         print(f"PyCharm : {pycharm_zip}")
+    if pycharm_plugin:
+        print(f"PyCharm : {pycharm_plugin}")
     print("OK")
     return 0
 

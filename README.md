@@ -22,7 +22,8 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 - **亮 / 暗双主题**，分别对应 Xcode 的 `Default (Light)` 与 `Default (Dark)`。
 - **两个平台**：
   - VS Code 扩展，可直接安装 `.vsix`；
-  - PyCharm 配色方案 `.icls`，通过 *Import Scheme* 导入。
+  - PyCharm 插件，提供 **Islands Light/Dark + Xcode 配色** 的 UI 主题；
+  - 另附独立 `.icls`，通过 *Import Scheme* 导入。
 - **VS Code 原生 UI + Xcode 代码色**：工作台使用 VS Code 2026 亮/暗主题的
   UI 颜色；编辑器背景、选区、当前行、行号和语法颜色使用 Xcode。
 - **区分系统符号与项目符号**：SDK 类型/函数/变量使用 Xcode 的紫色系，
@@ -37,14 +38,18 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 | --- | --- | --- |
 | VS Code | `dist/xcode-theme-1.4.1.vsix` | 扩展面板 → `...` → *Install from VSIX* |
 | VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.4.1.vsix` |
-| PyCharm（打包） | `dist/xcode-theme-pycharm.zip` | 解压后按下方说明导入 |
+| PyCharm 插件（推荐） | `dist/xcode-theme-pycharm-plugin-1.0.0.zip` | Settings → Plugins → 齿轮 → Install Plugin from Disk |
+| PyCharm .icls（备用） | `dist/xcode-theme-pycharm.zip` | 解压后按下方说明导入 |
 | PyCharm | `pycharm/xcode-theme Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
 | PyCharm | `pycharm/xcode-theme Dark.icls` | 同上 |
 
 选择主题：
 
 - VS Code：`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T` → `xcode-theme Light` 或 `xcode-theme Dark`。
-- PyCharm：Settings → Editor → Color Scheme → 选择 `xcode-theme Light/Dark`。
+- PyCharm 插件：Settings → Appearance & Behavior → Appearance → Theme →
+  `Islands Light (xcode-theme)` 或 `Islands Dark (xcode-theme)`；编辑器配色会
+  自动切换到 `xcode-theme Light/Dark`。
+- PyCharm .icls：Settings → Editor → Color Scheme → 选择 `xcode-theme Light/Dark`。
 
 更详细的安装说明见 [vscode/README.md](vscode/README.md) 和
 [pycharm/README.md](pycharm/README.md)。
@@ -91,6 +96,7 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── build.py                 # 生成全部产物
 │   ├── package_vsix.py          # 打包 .vsix
 │   ├── package_pycharm.py       # 打包 PyCharm .icls zip
+│   ├── build_pycharm_plugin.py  # 打包 PyCharm Islands 插件
 │   ├── make_preview.py          # 生成预览图
 │   ├── make_icon.py             # 生成扩展图标
 │   └── validate.py              # 校验颜色 / JSON / XML / VSIX
@@ -103,6 +109,10 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── xcode-theme Light.icls
 │   ├── xcode-theme Dark.icls
 │   └── README.md
+├── pycharm-plugin/
+│   ├── META-INF/plugin.xml
+│   ├── colorSchemes/*.xml
+│   └── themes/*.theme.json
 ├── preview/                     # README 预览图
 ├── dist/                        # 打包产物
 └── README.md
@@ -148,7 +158,21 @@ Visual Studio Code.app/Contents/Resources/app/extensions/
 
 两个平台的代码颜色都来自同一份 Xcode palette，避免“亮色一个样、暗色另一个样”。
 
-### 4. 校验
+### 4. PyCharm 插件：Islands + Xcode
+
+PyCharm 插件不是重新画一套 UI，而是复用内置 Islands 主题：
+
+- `themes/xcode-theme-islands-light.theme.json` / `-dark` 通过 `parentTheme`
+  引用 PyCharm 2026.3 内置的 Islands 主题，只覆盖 `name` 和 `editorScheme`；
+- `editorScheme` 指向插件内置的 `xcode-theme Light` / `xcode-theme Dark`；
+- 因此在 PyCharm 的 **Appearance → Theme** 里选择
+  `Islands Light (xcode-theme)` 时，Islands 窗口样式保留，编辑器自动变成
+  Xcode 配色。
+
+插件优先级：选择 UI 主题自动切换编辑器方案；如果手动改回别的配色，
+需要重新选择一次主题或手动选 `xcode-theme`。
+
+### 5. 校验
 
 ```bash
 python3 scripts/validate.py
@@ -177,9 +201,10 @@ python3 scripts/build.py
 # 3. 生成预览图（需要 Pillow）
 python3 scripts/make_preview.py
 
-# 4. 打包 VSIX 与 PyCharm zip
+# 4. 打包 VSIX、PyCharm .icls zip 与 PyCharm 插件
 python3 scripts/package_vsix.py
 python3 scripts/package_pycharm.py
+python3 scripts/build_pycharm_plugin.py
 
 # 5. 校验
 python3 scripts/validate.py
@@ -194,16 +219,16 @@ python3 scripts/validate.py
 - **注释保持正体**：Xcode 默认不斜体注释，因此主题没有额外加斜体。
 - **系统符号用紫色**：`String`、`print`、`UUID` 这类系统符号与用户代码
   用不同色系，这是 Xcode 默认主题的重要特征。
-- **PyCharm 用 `.icls` 而不是插件**：`.icls` 无需构建/安装插件，跨
-  PyCharm、IntelliJ IDEA、CLion、GoLand 等 JetBrains IDE 通用；代价是
-  不会随系统亮暗自动切换，也不修改 IDE 窗口皮肤。
+- **PyCharm 双形态**：插件复用 Islands UI 并自动应用 Xcode 编辑器配色，
+  适合日常使用；独立 `.icls` 则跨 PyCharm/IntelliJ/CLion/GoLand 通用，
+  适合只想要编辑器配色的场景。
 
 ## 兼容性
 
 - **VS Code**：`1.80+`；UI 颜色以 VS Code `1.149.0` 的 2026 Light/Dark 为基准。
   更低版本会忽略不认识的 2026 颜色键，但代码配色仍然生效。
-- **PyCharm**：2023.3+；生成时按 PyCharm 2026.3 的 `PyHighlighter` 键名和
-  内置 Twilight 方案格式核对。
+- **PyCharm 插件**：2026.3（build 263，Islands UI）；依赖内置 Islands 主题。
+- **PyCharm .icls**：2023.3+；按 PyCharm 2026.3 的 `PyHighlighter` 键名核对。
 
 ## License
 
