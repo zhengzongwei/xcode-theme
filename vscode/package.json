@@ -1,8 +1,8 @@
 {
-  "name": "xcode-27-theme",
-  "displayName": "Xcode 27.2 Theme",
-  "description": "Unofficial Xcode 27.2 Default light and dark themes with colors extracted directly from Xcode.",
-  "version": "1.1.0",
+  "name": "xcode-theme",
+  "displayName": "xcode-theme",
+  "description": "Unofficial Xcode 27.2 code colors with VS Code 2026 Light/Dark UI.",
+  "version": "1.2.0",
   "publisher": "zhengzongwei",
   "license": "MIT",
   "engines": {
@@ -27,12 +27,12 @@
   "contributes": {
     "themes": [
       {
-        "label": "Xcode 27.2 Light",
+        "label": "xcode-theme Light",
         "uiTheme": "vs",
         "path": "./themes/xcode-light-color-theme.json"
       },
       {
-        "label": "Xcode 27.2 Dark",
+        "label": "xcode-theme Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/xcode-dark-color-theme.json"
       }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render README preview images for the Xcode 27.2 themes."""
+"""Render README preview images for the xcode-theme colors."""
 
 from __future__ import annotations
 
@@ -309,7 +309,7 @@ def draw_window(
     )
     draw.text(
         (x + WIN_W - 18, y + TITLE_H / 2),
-        f"Xcode 27.2 · {'Light' if mode == 'light' else 'Dark'}",
+        f"xcode-theme · {'Light' if mode == 'light' else 'Dark'}",
         font=small_font,
         fill=colors["muted"],
         anchor="rm",
@@ -395,7 +395,7 @@ def draw_window(
     )
     draw.text(
         (x + WIN_W - 18, status_baseline),
-        "Xcode 27.2",
+        "xcode-theme",
         font=small_font,
         fill=colors["muted"],
         anchor="rm",
@@ -411,7 +411,7 @@ def make_overview(palette: dict, vscode_ui: dict) -> Image.Image:
 
     draw.text(
         (CANVAS_W / 2, 38),
-        "Xcode 27.2 Code Theme",
+        "xcode-theme",
         font=heading_font,
         fill=(28, 28, 32),
         anchor="mm",

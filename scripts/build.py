@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.only in (None, "pycharm"):
         for mode, label in (("light", "Light"), ("dark", "Dark")):
             scheme = build_scheme(mode, palette)
-            path = PYCHARM_DIR / f"Xcode {version} {label}.icls"
+            path = PYCHARM_DIR / f"xcode-theme {label}.icls"
             path.write_text(scheme)
             print(f"Wrote {path.relative_to(ROOT)}")
 

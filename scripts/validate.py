@@ -135,7 +135,7 @@ def validate_vscode(palette: dict, vscode_ui: dict) -> tuple[int, int]:
         theme_count += 1
 
         check(theme.get("type") == mode, f"{path.name}: type must be {mode!r}")
-        check(theme.get("name") == f"Xcode 27.2 {label}", f"{path.name}: unexpected theme name")
+        check(theme.get("name") == f"xcode-theme {label}", f"{path.name}: unexpected theme name")
         check(theme.get("semanticHighlighting") is True, f"{path.name}: semanticHighlighting must be true")
 
         colors = theme.get("colors", {})
@@ -284,14 +284,14 @@ def validate_icls(palette: dict) -> tuple[int, int]:
     attribute_count = 0
     names: set[str] = set()
     for mode, label, parent in (("light", "Light", "Default"), ("dark", "Dark", "Darcula")):
-        path = PYCHARM_DIR / f"Xcode 27.2 {label}.icls"
+        path = PYCHARM_DIR / f"xcode-theme {label}.icls"
         check(path.is_file(), f"missing JetBrains scheme {path.name}")
         if not path.is_file():
             continue
         root = ET.parse(path).getroot()
         scheme_count += 1
         check(root.tag == "scheme", f"{path.name}: root element must be <scheme>")
-        check(root.get("name") == f"Xcode 27.2 {label}", f"{path.name}: unexpected scheme name")
+        check(root.get("name") == f"xcode-theme {label}", f"{path.name}: unexpected scheme name")
         check(root.get("parent_scheme") == parent, f"{path.name}: parent_scheme must be {parent}")
         check(root.get("name") not in names, f"{path.name}: duplicate scheme name")
         names.add(root.get("name", ""))
@@ -398,7 +398,8 @@ def validate_icls(palette: dict) -> tuple[int, int]:
 
 def validate_package() -> int:
     package = load_json_strict(VSCODE_DIR / "package.json")
-    check(package.get("name") == "xcode-27-theme", "package.json: unexpected extension name")
+    check(package.get("name") == "xcode-theme", "package.json: unexpected extension name")
+    check(package.get("displayName") == "xcode-theme", "package.json: unexpected display name")
     check(package.get("icon") == "icon.png", "package.json: icon must be icon.png")
     check((VSCODE_DIR / "icon.png").is_file(), "package.json: icon.png is missing")
     check(
@@ -407,7 +408,7 @@ def validate_package() -> int:
     )
     themes = package.get("contributes", {}).get("themes", [])
     check(len(themes) == 2, "package.json: expected exactly two contributed themes")
-    labels = {"Xcode 27.2 Light", "Xcode 27.2 Dark"}
+    labels = {"xcode-theme Light", "xcode-theme Dark"}
     for item in themes:
         check(item.get("label") in labels, f"package.json: unexpected theme label {item.get('label')!r}")
         path = (VSCODE_DIR / item.get("path", "")).resolve()
@@ -451,10 +452,10 @@ def validate_pycharm_zip() -> str | None:
     path = candidates[-1]
     with zipfile.ZipFile(path) as zf:
         names = set(zf.namelist())
-        for required in ("Xcode 27.2 Light.icls", "Xcode 27.2 Dark.icls", "INSTALL.txt", "LICENSE"):
+        for required in ("xcode-theme Light.icls", "xcode-theme Dark.icls", "INSTALL.txt", "LICENSE"):
             check(required in names, f"{path.name}: missing {required}")
-        ET.fromstring(zf.read("Xcode 27.2 Light.icls"))
-        ET.fromstring(zf.read("Xcode 27.2 Dark.icls"))
+        ET.fromstring(zf.read("xcode-theme Light.icls"))
+        ET.fromstring(zf.read("xcode-theme Dark.icls"))
     return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-03
+
+- 扩展与主题名称统一为 **`xcode-theme`**；VS Code 中的主题标签为
+  `xcode-theme Light` / `xcode-theme Dark`。
+- 扩展 ID 变为 `zhengzongwei.xcode-theme`。如果之前安装过
+  `zhengzongwei.xcode-27-theme`，请先卸载旧扩展，避免两个扩展并存。
+- 工作台继续使用 VS Code 2026 Light/Dark UI，代码配色继续使用 Xcode 27.2。
+
 ## 1.1.0 — 2026-12-03
 
 - VS Code 工作台（侧边栏、标题栏、状态栏、面板、列表、输入框等）改为使用

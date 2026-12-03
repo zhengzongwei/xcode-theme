@@ -417,7 +417,7 @@ def build_theme(
     }
 
     version = palette.get("meta", {}).get("xcodeVersion", "27.2")
-    title = f"Xcode {version} " + ("Light" if mode == "light" else "Dark")
+    title = "xcode-theme " + ("Light" if mode == "light" else "Dark")
     return {
         "$schema": "vscode://schemas/color-theme",
         "name": title,

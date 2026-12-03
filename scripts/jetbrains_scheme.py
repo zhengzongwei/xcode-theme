@@ -77,7 +77,6 @@ def build_scheme(mode: str, palette: dict[str, Any]) -> str:
     xui = theme["ui"]
     ui = _mode_ui(mode)
 
-    version = palette.get("meta", {}).get("xcodeVersion", "27.2")
     label = "Light" if mode == "light" else "Dark"
     parent = "Default" if mode == "light" else "Darcula"
 
@@ -295,7 +294,7 @@ def build_scheme(mode: str, palette: dict[str, Any]) -> str:
     root = ET.Element(
         "scheme",
         {
-            "name": f"Xcode {version} {label}",
+            "name": f"xcode-theme {label}",
             "version": "142",
             "parent_scheme": parent,
         },

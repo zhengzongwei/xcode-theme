@@ -1,11 +1,11 @@
-# Xcode 27.2 Theme for VS Code
+# xcode-theme for VS Code
 
 非官方主题。代码配色直接提取自 **Xcode 27.2 (27B52)** 自带的
 `Default (Light)` / `Default (Dark)`；窗口 UI 使用 VS Code 内置
 `2026 Light` / `2026 Dark` 的配色，因此侧边栏、标题栏、状态栏等保持
 VS Code 原生观感，而编辑器内部是 Xcode 的代码色。
 
-![Xcode 27.2 Theme](images/overview.png)
+![xcode-theme](images/overview.png)
 
 VS Code 1.149 实机截图（2026 Light UI + Xcode Light 代码色）：
 
@@ -15,8 +15,8 @@ VS Code 1.149 实机截图（2026 Light UI + Xcode Light 代码色）：
 
 | 主题 | 类型 |
 | --- | --- |
-| `Xcode 27.2 Light` | 浅色 |
-| `Xcode 27.2 Dark` | 深色 |
+| `xcode-theme Light` | 浅色 |
+| `xcode-theme Dark` | 深色 |
 
 ## 安装
 
@@ -24,11 +24,14 @@ VS Code 1.149 实机截图（2026 Light UI + Xcode Light 代码色）：
 
 ```bash
 # 在项目根目录执行
-code --install-extension dist/xcode-27-theme-1.1.0.vsix
+code --install-extension dist/xcode-theme-1.2.0.vsix
 ```
 
 也可以在 VS Code 的扩展面板右上角 `...` → **Install from VSIX...** 选择
-`dist/xcode-27-theme-1.1.0.vsix`。
+`dist/xcode-theme-1.2.0.vsix`。
+
+> 1.2.0 起扩展 ID 是 `zhengzongwei.xcode-theme`。如果安装过旧版
+> `zhengzongwei.xcode-27-theme`，请先卸载旧扩展再安装，避免两个扩展并存。
 
 ### 方式二：开发模式
 
@@ -39,8 +42,8 @@ code --install-extension dist/xcode-27-theme-1.1.0.vsix
 
 `Cmd+K Cmd+T`（macOS）或 `Ctrl+K Ctrl+T`（Windows/Linux），选择：
 
-- **Xcode 27.2 Light**
-- **Xcode 27.2 Dark**
+- **xcode-theme Light**
+- **xcode-theme Dark**
 
 ### 跟随系统亮暗自动切换
 
@@ -49,8 +52,8 @@ code --install-extension dist/xcode-27-theme-1.1.0.vsix
 ```json
 {
   "window.autoDetectColorScheme": true,
-  "workbench.preferredLightColorTheme": "Xcode 27.2 Light",
-  "workbench.preferredDarkColorTheme": "Xcode 27.2 Dark"
+  "workbench.preferredLightColorTheme": "xcode-theme Light",
+  "workbench.preferredDarkColorTheme": "xcode-theme Dark"
 }
 ```
 

@@ -1,28 +1,28 @@
-# Xcode 27.2 for PyCharm / JetBrains
+# xcode-theme for PyCharm / JetBrains
 
 非官方配色方案，亮色与暗色均来自 **Xcode 27.2 (27B52)** 的
 `Default (Light)` / `Default (Dark)` 代码配色。
 
-![Xcode 27.2 Light](../preview/light.png)
+![xcode-theme Light](../preview/light.png)
 
 | 方案 | 文件 | 父方案 |
 | --- | --- | --- |
-| Xcode 27.2 Light | `Xcode 27.2 Light.icls` | `Default` |
-| Xcode 27.2 Dark | `Xcode 27.2 Dark.icls` | `Darcula` |
+| xcode-theme Light | `xcode-theme Light.icls` | `Default` |
+| xcode-theme Dark | `xcode-theme Dark.icls` | `Darcula` |
 
-![Xcode 27.2 Dark](../preview/dark.png)
+![xcode-theme Dark](../preview/dark.png)
 
 ## 安装
 
-也可以直接解压 `dist/xcode-27.2-theme-pycharm.zip`，里面的 `INSTALL.txt`
+也可以直接解压 `dist/xcode-theme-pycharm.zip`，里面的 `INSTALL.txt`
 包含同样的步骤。
 
 1. 打开 **Settings / Preferences**（macOS `Cmd+,`）。
 2. 进入 **Editor → Color Scheme**。
 3. 点击方案下拉框右侧的齿轮图标，选择 **Import Scheme...**。
-4. 选择 `Xcode 27.2 Light.icls`，确认导入。
-5. 重复一次，导入 `Xcode 27.2 Dark.icls`。
-6. 在 **Scheme** 下拉框中选择 `Xcode 27.2 Light` 或 `Xcode 27.2 Dark`，
+4. 选择 `xcode-theme Light.icls`，确认导入。
+5. 重复一次，导入 `xcode-theme Dark.icls`。
+6. 在 **Scheme** 下拉框中选择 `xcode-theme Light` 或 `xcode-theme Dark`，
    点击 **Apply / OK**。
 
 导入后方案会保存在：

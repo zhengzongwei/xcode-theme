@@ -1,6 +1,6 @@
-# Xcode 27.2 Theme
+# xcode-theme
 
-一套基于 **Xcode 27.2** 默认代码配色的编辑器主题，同时支持 **VS Code** 与
+`xcode-theme` 是一套基于 **Xcode 27.2** 默认代码配色的编辑器主题，同时支持 **VS Code** 与
 **PyCharm / JetBrains IDE**，包含亮色与暗色两个版本。
 
 **代码配色**直接用脚本从 Xcode 自带的
@@ -9,7 +9,7 @@
 （侧边栏、标题栏、状态栏、面板、列表、输入框等）使用 VS Code 内置
 `2026 Light` / `2026 Dark` 的配色，避免自绘 chrome 和 VS Code 原生观感不一致。
 
-![Xcode 27.2 Theme 预览](preview/overview.png)
+![xcode-theme 预览](preview/overview.png)
 
 VS Code 1.149 实机效果（2026 Light UI + Xcode Light 代码色）：
 
@@ -33,16 +33,16 @@ VS Code 1.149 实机效果（2026 Light UI + Xcode Light 代码色）：
 
 | 平台 | 文件 | 安装方式 |
 | --- | --- | --- |
-| VS Code | `dist/xcode-27-theme-1.1.0.vsix` | 扩展面板 → `...` → *Install from VSIX* |
-| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-27-theme-1.1.0.vsix` |
-| PyCharm（打包） | `dist/xcode-27.2-theme-pycharm.zip` | 解压后按下方说明导入 |
-| PyCharm | `pycharm/Xcode 27.2 Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
-| PyCharm | `pycharm/Xcode 27.2 Dark.icls` | 同上 |
+| VS Code | `dist/xcode-theme-1.2.0.vsix` | 扩展面板 → `...` → *Install from VSIX* |
+| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.2.0.vsix` |
+| PyCharm（打包） | `dist/xcode-theme-pycharm.zip` | 解压后按下方说明导入 |
+| PyCharm | `pycharm/xcode-theme Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
+| PyCharm | `pycharm/xcode-theme Dark.icls` | 同上 |
 
 选择主题：
 
-- VS Code：`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T` → `Xcode 27.2 Light` 或 `Xcode 27.2 Dark`。
-- PyCharm：Settings → Editor → Color Scheme → 选择 `Xcode 27.2 Light/Dark`。
+- VS Code：`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T` → `xcode-theme Light` 或 `xcode-theme Dark`。
+- PyCharm：Settings → Editor → Color Scheme → 选择 `xcode-theme Light/Dark`。
 
 更详细的安装说明见 [vscode/README.md](vscode/README.md) 和
 [pycharm/README.md](pycharm/README.md)。
@@ -98,8 +98,8 @@ VS Code 1.149 实机效果（2026 Light UI + Xcode Light 代码色）：
 │   ├── themes/*.json
 │   └── README.md
 ├── pycharm/
-│   ├── Xcode 27.2 Light.icls
-│   ├── Xcode 27.2 Dark.icls
+│   ├── xcode-theme Light.icls
+│   ├── xcode-theme Dark.icls
 │   └── README.md
 ├── preview/                     # README 预览图
 ├── dist/                        # 打包产物

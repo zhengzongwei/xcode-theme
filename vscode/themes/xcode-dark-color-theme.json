@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Xcode 27.2 Dark",
+  "name": "xcode-theme Dark",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {
