@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Build the VS Code themes and JetBrains color schemes from the palette."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from jetbrains_scheme import build_scheme  # noqa: E402
+from vscode_theme import build_theme  # noqa: E402
+
+PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
+VSCODE_DIR = ROOT / "vscode" / "themes"
+PYCHARM_DIR = ROOT / "pycharm"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--palette", type=Path, default=PALETTE_PATH)
+    parser.add_argument("--only", choices=("vscode", "pycharm"), default=None)
+    args = parser.parse_args(argv)
+
+    palette = json.loads(args.palette.read_text())
+    version = palette.get("meta", {}).get("xcodeVersion", "27.2")
+    VSCODE_DIR.mkdir(parents=True, exist_ok=True)
+    PYCHARM_DIR.mkdir(parents=True, exist_ok=True)
+
+    if args.only in (None, "vscode"):
+        for mode in ("light", "dark"):
+            theme = build_theme(mode, palette)
+            path = VSCODE_DIR / f"xcode-{mode}-color-theme.json"
+            path.write_text(json.dumps(theme, indent=2, ensure_ascii=False) + "\n")
+            print(f"Wrote {path.relative_to(ROOT)}")
+
+    if args.only in (None, "pycharm"):
+        for mode, label in (("light", "Light"), ("dark", "Dark")):
+            scheme = build_scheme(mode, palette)
+            path = PYCHARM_DIR / f"Xcode {version} {label}.icls"
+            path.write_text(scheme)
+            print(f"Wrote {path.relative_to(ROOT)}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

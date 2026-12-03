@@ -1,0 +1,178 @@
+# Xcode 27.2 Theme
+
+一套基于 **Xcode 27.2** 默认代码配色的编辑器主题，同时支持 **VS Code** 与
+**PyCharm / JetBrains IDE**，包含亮色与暗色两个版本。
+
+颜色不是靠截图取近似值，而是由脚本从 Xcode 自带的
+`Default (Light).xccolortheme` / `Default (Dark).xccolortheme` 直接解析得到，
+保证和 Xcode 27.2 (27B52) 的默认编辑器一致。
+
+![Xcode 27.2 Theme 预览](preview/overview.png)
+
+## 特性
+
+- **亮 / 暗双主题**，分别对应 Xcode 的 `Default (Light)` 与 `Default (Dark)`。
+- **两个平台**：
+  - VS Code 扩展，可直接安装 `.vsix`；
+  - PyCharm 配色方案 `.icls`，通过 *Import Scheme* 导入。
+- **区分系统符号与项目符号**：SDK 类型/函数/变量使用 Xcode 的紫色系，
+  自定义类型/函数/变量使用青绿色系。
+- **覆盖完整**：关键字、字符串、数字、注释、文档注释、属性、宏、
+  Markdown、HTML/CSS、终端 ANSI、Diff、Git 装饰、语义高亮。
+- **可复现**：同一份 palette 生成两个平台的配色；Xcode 升级后可重新提取。
+
+## 快速开始
+
+| 平台 | 文件 | 安装方式 |
+| --- | --- | --- |
+| VS Code | `dist/xcode-27-theme-1.0.0.vsix` | 扩展面板 → `...` → *Install from VSIX* |
+| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-27-theme-1.0.0.vsix` |
+| PyCharm（打包） | `dist/xcode-27.2-theme-pycharm.zip` | 解压后按下方说明导入 |
+| PyCharm | `pycharm/Xcode 27.2 Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
+| PyCharm | `pycharm/Xcode 27.2 Dark.icls` | 同上 |
+
+选择主题：
+
+- VS Code：`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T` → `Xcode 27.2 Light` 或 `Xcode 27.2 Dark`。
+- PyCharm：Settings → Editor → Color Scheme → 选择 `Xcode 27.2 Light/Dark`。
+
+更详细的安装说明见 [vscode/README.md](vscode/README.md) 和
+[pycharm/README.md](pycharm/README.md)。
+
+## 配色
+
+| 元素 | Light | Dark |
+| --- | --- | --- |
+| 编辑器背景 | `#FFFFFF` | `#1F1F24` |
+| 普通文本 | `#262626` | `#DDDDDE` |
+| 当前行 | `#E8F2FF` | `#23252B` |
+| 选区 | `#A4CDFF` | `#515B70` |
+| 关键字 | `#9B2393` | `#FC5FA3` |
+| 字符串 | `#C41A16` | `#FC6A5D` |
+| 数字 / 字符 | `#1C00CF` | `#D0BF69` |
+| 注释 | `#5D6C79` | `#6C7986` |
+| 文档注释标记 | `#4A5560` | `#92A1B1` |
+| 类型（自己的代码） | `#1C464A` | `#9EF1DD` |
+| 系统 / SDK 类型 | `#3900A0` | `#D0A8FF` |
+| 函数（自己的代码） | `#326D74` | `#67B7A4` |
+| 系统 / SDK 函数 | `#6C36A9` | `#A167E6` |
+| 变量 / 常量 | `#326D74` | `#67B7A4` |
+| 属性 / 装饰器 | `#815F03` | `#BF8555` |
+| 宏 / 预处理 | `#643820` | `#FD8F3F` |
+| 链接 | `#0E0EFF` | `#5482FF` |
+
+> Xcode 的普通文本使用 85% 不透明度的黑/白，上表是合成到背景色后的实色值。
+> 完整 palette（控制台、Markdown、滚动条标记、UI 派生色等）在
+> [`palette/xcode-27.2.json`](palette/xcode-27.2.json)。
+
+## 目录结构
+
+```text
+.
+├── palette/
+│   └── xcode-27.2.json          # 从 Xcode 提取的单一事实来源
+├── scripts/
+│   ├── extract_palette.py       # 解析 .xccolortheme → palette
+│   ├── vscode_theme.py          # 生成 VS Code 主题
+│   ├── jetbrains_scheme.py      # 生成 PyCharm .icls
+│   ├── build.py                 # 生成全部产物
+│   ├── package_vsix.py          # 打包 .vsix
+│   ├── package_pycharm.py       # 打包 PyCharm .icls zip
+│   ├── make_preview.py          # 生成预览图
+│   ├── make_icon.py             # 生成扩展图标
+│   └── validate.py              # 校验颜色 / JSON / XML / VSIX
+├── vscode/
+│   ├── package.json
+│   ├── icon.png
+│   ├── themes/*.json
+│   └── README.md
+├── pycharm/
+│   ├── Xcode 27.2 Light.icls
+│   ├── Xcode 27.2 Dark.icls
+│   └── README.md
+├── preview/                     # README 预览图
+├── dist/                        # 打包产物
+└── README.md
+```
+
+## 实现方式
+
+### 1. 提取 Xcode palette
+
+Xcode 27.2 的内置主题位于：
+
+```text
+Xcode.app/Contents/SharedFrameworks/DVTUserInterfaceKit.framework/
+  Versions/A/Resources/FontAndColorThemes/Default (Light).xccolortheme
+  Versions/A/Resources/FontAndColorThemes/Default (Dark).xccolortheme
+```
+
+这些是 plist 文件。`scripts/extract_palette.py` 读取其中的
+`DVTSourceTextSyntaxColors`、当前行、选区、控制台与滚动条标记颜色，
+把带 alpha 的值合成到背景色，输出语义化的 palette。
+
+### 2. 生成两个平台的配置
+
+- `scripts/vscode_theme.py` 生成带 `colors`、`tokenColors`、
+  `semanticTokenColors` 的 VS Code 主题 JSON。
+- `scripts/jetbrains_scheme.py` 生成 JetBrains `.icls` XML，包含
+  `TEXT`、`SELECTION_BACKGROUND`、`CARET_ROW_COLOR` 等编辑器颜色，
+  以及 `DEFAULT_*`、`PY.*` 语法属性。
+
+两个生成器都只从同一份 palette 取色，避免“亮色一个样、暗色另一个样”。
+
+### 3. 校验
+
+```bash
+python3 scripts/validate.py
+```
+
+会检查：
+
+- palette 是否来自 Xcode 27.2 (27B52)；
+- VS Code JSON 的合法性、颜色格式、必要作用域；
+- `.icls` XML 结构、父方案、颜色格式与关键属性；
+- `.vsix` 包内是否包含 manifest、主题、图标等。
+
+## 重新生成
+
+```bash
+# 1. 从本机 Xcode 重新提取（Xcode 升级后可用）
+python3 scripts/extract_palette.py
+
+# 2. 生成 VS Code 主题 + PyCharm 配色
+python3 scripts/build.py
+
+# 3. 生成预览图（需要 Pillow）
+python3 scripts/make_preview.py
+
+# 4. 打包 VSIX 与 PyCharm zip
+python3 scripts/package_vsix.py
+python3 scripts/package_pycharm.py
+
+# 5. 校验
+python3 scripts/validate.py
+```
+
+## 设计取舍
+
+- **代码配色忠实，UI chrome 派生**：Xcode 的窗口、工具栏由 AppKit 绘制，
+  没有可导出的颜色表；VS Code 的工作台颜色和 PyCharm 的 UI 主题需要各自
+  定义。本项目优先保证代码区域一致，chrome 使用协调的中性灰蓝。
+- **注释保持正体**：Xcode 默认不斜体注释，因此主题没有额外加斜体。
+- **系统符号用紫色**：`String`、`print`、`UUID` 这类系统符号与用户代码
+  用不同色系，这是 Xcode 默认主题的重要特征。
+- **PyCharm 用 `.icls` 而不是插件**：`.icls` 无需构建/安装插件，跨
+  PyCharm、IntelliJ IDEA、CLion、GoLand 等 JetBrains IDE 通用；代价是
+  不会随系统亮暗自动切换，也不修改 IDE 窗口皮肤。
+
+## 兼容性
+
+- **VS Code**：`1.80+`（主题使用的颜色键与语义高亮在更早版本也可用，
+  但建议使用较新版本）。
+- **PyCharm**：2023.3+；生成时按 PyCharm 2026.3 的 `PyHighlighter` 键名和
+  内置 Twilight 方案格式核对。
+
+## License
+
+MIT。Xcode、Apple 是 Apple Inc. 的商标；本项目为个人作品，与 Apple 无关联。
