@@ -2,7 +2,7 @@
   "name": "xcode-27-theme",
   "displayName": "Xcode 27.2 Theme",
   "description": "Unofficial Xcode 27.2 Default light and dark themes with colors extracted directly from Xcode.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "zhengzongwei",
   "license": "MIT",
   "engines": {

@@ -3,11 +3,17 @@
 一套基于 **Xcode 27.2** 默认代码配色的编辑器主题，同时支持 **VS Code** 与
 **PyCharm / JetBrains IDE**，包含亮色与暗色两个版本。
 
-颜色不是靠截图取近似值，而是由脚本从 Xcode 自带的
-`Default (Light).xccolortheme` / `Default (Dark).xccolortheme` 直接解析得到，
-保证和 Xcode 27.2 (27B52) 的默认编辑器一致。
+**代码配色**直接用脚本从 Xcode 自带的
+`Default (Light).xccolortheme` / `Default (Dark).xccolortheme` 解析，
+保证和 Xcode 27.2 (27B52) 的默认编辑器一致；**VS Code 的窗口 UI**
+（侧边栏、标题栏、状态栏、面板、列表、输入框等）使用 VS Code 内置
+`2026 Light` / `2026 Dark` 的配色，避免自绘 chrome 和 VS Code 原生观感不一致。
 
 ![Xcode 27.2 Theme 预览](preview/overview.png)
+
+VS Code 1.149 实机效果（2026 Light UI + Xcode Light 代码色）：
+
+![VS Code 实机截图](preview/vscode-light.png)
 
 ## 特性
 
@@ -15,6 +21,8 @@
 - **两个平台**：
   - VS Code 扩展，可直接安装 `.vsix`；
   - PyCharm 配色方案 `.icls`，通过 *Import Scheme* 导入。
+- **VS Code 原生 UI + Xcode 代码色**：工作台使用 VS Code 2026 亮/暗主题的
+  UI 颜色；编辑器背景、选区、当前行、行号和语法颜色使用 Xcode。
 - **区分系统符号与项目符号**：SDK 类型/函数/变量使用 Xcode 的紫色系，
   自定义类型/函数/变量使用青绿色系。
 - **覆盖完整**：关键字、字符串、数字、注释、文档注释、属性、宏、
@@ -25,8 +33,8 @@
 
 | 平台 | 文件 | 安装方式 |
 | --- | --- | --- |
-| VS Code | `dist/xcode-27-theme-1.0.0.vsix` | 扩展面板 → `...` → *Install from VSIX* |
-| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-27-theme-1.0.0.vsix` |
+| VS Code | `dist/xcode-27-theme-1.1.0.vsix` | 扩展面板 → `...` → *Install from VSIX* |
+| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-27-theme-1.1.0.vsix` |
 | PyCharm（打包） | `dist/xcode-27.2-theme-pycharm.zip` | 解压后按下方说明导入 |
 | PyCharm | `pycharm/Xcode 27.2 Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
 | PyCharm | `pycharm/Xcode 27.2 Dark.icls` | 同上 |
@@ -62,17 +70,20 @@
 | 链接 | `#0E0EFF` | `#5482FF` |
 
 > Xcode 的普通文本使用 85% 不透明度的黑/白，上表是合成到背景色后的实色值。
-> 完整 palette（控制台、Markdown、滚动条标记、UI 派生色等）在
-> [`palette/xcode-27.2.json`](palette/xcode-27.2.json)。
+> 代码调色板在 [`palette/xcode-27.2.json`](palette/xcode-27.2.json)；
+> VS Code 2026 UI 调色板在
+> [`palette/vscode-2026-ui.json`](palette/vscode-2026-ui.json)。
 
 ## 目录结构
 
 ```text
 .
 ├── palette/
-│   └── xcode-27.2.json          # 从 Xcode 提取的单一事实来源
+│   ├── xcode-27.2.json          # Xcode 代码配色
+│   └── vscode-2026-ui.json      # VS Code 2026 工作台 UI 配色
 ├── scripts/
-│   ├── extract_palette.py       # 解析 .xccolortheme → palette
+│   ├── extract_palette.py       # 解析 .xccolortheme → 代码 palette
+│   ├── extract_vscode_ui.py     # 解析 VS Code 2026 主题 → UI palette
 │   ├── vscode_theme.py          # 生成 VS Code 主题
 │   ├── jetbrains_scheme.py      # 生成 PyCharm .icls
 │   ├── build.py                 # 生成全部产物
@@ -111,17 +122,31 @@ Xcode.app/Contents/SharedFrameworks/DVTUserInterfaceKit.framework/
 `DVTSourceTextSyntaxColors`、当前行、选区、控制台与滚动条标记颜色，
 把带 alpha 的值合成到背景色，输出语义化的 palette。
 
-### 2. 生成两个平台的配置
+### 2. 提取 VS Code 2026 UI
 
-- `scripts/vscode_theme.py` 生成带 `colors`、`tokenColors`、
-  `semanticTokenColors` 的 VS Code 主题 JSON。
+VS Code 1.149 的内置默认主题位于：
+
+```text
+Visual Studio Code.app/Contents/Resources/app/extensions/
+  theme-defaults/themes/2026-light.json
+  theme-defaults/themes/2026-dark.json
+```
+
+这两个文件通过 `include` 继承 `light_modern` / `dark_modern` 等基础主题。
+`scripts/extract_vscode_ui.py` 递归合并 include 链，只取工作台 `colors`，
+输出 `palette/vscode-2026-ui.json`。
+
+### 3. 生成两个平台的配置
+
+- `scripts/vscode_theme.py` 以 2026 UI 为底，覆盖编辑器表面（背景、选区、
+  当前行、行号、缩进线）和语法/语义颜色为 Xcode，然后生成主题 JSON。
 - `scripts/jetbrains_scheme.py` 生成 JetBrains `.icls` XML，包含
   `TEXT`、`SELECTION_BACKGROUND`、`CARET_ROW_COLOR` 等编辑器颜色，
   以及 `DEFAULT_*`、`PY.*` 语法属性。
 
-两个生成器都只从同一份 palette 取色，避免“亮色一个样、暗色另一个样”。
+两个平台的代码颜色都来自同一份 Xcode palette，避免“亮色一个样、暗色另一个样”。
 
-### 3. 校验
+### 4. 校验
 
 ```bash
 python3 scripts/validate.py
@@ -130,6 +155,7 @@ python3 scripts/validate.py
 会检查：
 
 - palette 是否来自 Xcode 27.2 (27B52)；
+- VS Code 2026 UI palette 是否完整、主题是否同时使用了 2026 UI 与 Xcode 代码色；
 - VS Code JSON 的合法性、颜色格式、必要作用域；
 - `.icls` XML 结构、父方案、颜色格式与关键属性；
 - `.vsix` 包内是否包含 manifest、主题、图标等。
@@ -137,8 +163,11 @@ python3 scripts/validate.py
 ## 重新生成
 
 ```bash
-# 1. 从本机 Xcode 重新提取（Xcode 升级后可用）
+# 1. 从本机 Xcode 重新提取代码配色（Xcode 升级后可用）
 python3 scripts/extract_palette.py
+
+# 1b. 从本机 VS Code 重新提取 2026 UI 配色（VS Code 升级后可用）
+python3 scripts/extract_vscode_ui.py
 
 # 2. 生成 VS Code 主题 + PyCharm 配色
 python3 scripts/build.py
@@ -156,9 +185,10 @@ python3 scripts/validate.py
 
 ## 设计取舍
 
-- **代码配色忠实，UI chrome 派生**：Xcode 的窗口、工具栏由 AppKit 绘制，
-  没有可导出的颜色表；VS Code 的工作台颜色和 PyCharm 的 UI 主题需要各自
-  定义。本项目优先保证代码区域一致，chrome 使用协调的中性灰蓝。
+- **VS Code UI 用 2026，代码用 Xcode**：Xcode 的窗口、工具栏由 AppKit 绘制，
+  没有可直接复用的 VS Code 工作台配色；因此 VS Code 侧直接采用其内置
+  `2026 Light` / `2026 Dark` 的 UI 颜色，只把代码区域替换为 Xcode 调色板。
+  这样既保留 VS Code 原生的侧边栏/标题栏/状态栏观感，又保持 Xcode 的代码配色。
 - **注释保持正体**：Xcode 默认不斜体注释，因此主题没有额外加斜体。
 - **系统符号用紫色**：`String`、`print`、`UUID` 这类系统符号与用户代码
   用不同色系，这是 Xcode 默认主题的重要特征。
@@ -168,8 +198,8 @@ python3 scripts/validate.py
 
 ## 兼容性
 
-- **VS Code**：`1.80+`（主题使用的颜色键与语义高亮在更早版本也可用，
-  但建议使用较新版本）。
+- **VS Code**：`1.80+`；UI 颜色以 VS Code `1.149.0` 的 2026 Light/Dark 为基准。
+  更低版本会忽略不认识的 2026 颜色键，但代码配色仍然生效。
 - **PyCharm**：2023.3+；生成时按 PyCharm 2026.3 的 `PyHighlighter` 键名和
   内置 Twilight 方案格式核对。
 

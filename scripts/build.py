@@ -15,6 +15,7 @@ from jetbrains_scheme import build_scheme  # noqa: E402
 from vscode_theme import build_theme  # noqa: E402
 
 PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
+VSCODE_UI_PATH = ROOT / "palette" / "vscode-2026-ui.json"
 VSCODE_DIR = ROOT / "vscode" / "themes"
 PYCHARM_DIR = ROOT / "pycharm"
 
@@ -26,13 +27,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     palette = json.loads(args.palette.read_text())
+    vscode_ui = json.loads(VSCODE_UI_PATH.read_text())
     version = palette.get("meta", {}).get("xcodeVersion", "27.2")
     VSCODE_DIR.mkdir(parents=True, exist_ok=True)
     PYCHARM_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.only in (None, "vscode"):
         for mode in ("light", "dark"):
-            theme = build_theme(mode, palette)
+            theme = build_theme(mode, palette, vscode_ui)
             path = VSCODE_DIR / f"xcode-{mode}-color-theme.json"
             path.write_text(json.dumps(theme, indent=2, ensure_ascii=False) + "\n")
             print(f"Wrote {path.relative_to(ROOT)}")

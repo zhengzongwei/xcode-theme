@@ -14,6 +14,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
 VSCODE_DIR = ROOT / "vscode"
+VSCODE_UI_PATH = ROOT / "palette" / "vscode-2026-ui.json"
 PYCHARM_DIR = ROOT / "pycharm"
 DIST_DIR = ROOT / "dist"
 
@@ -96,7 +97,33 @@ def validate_palette() -> dict:
     return palette
 
 
-def validate_vscode(palette: dict) -> tuple[int, int]:
+def validate_vscode_ui() -> dict:
+    ui = load_json_strict(VSCODE_UI_PATH)
+    meta = ui.get("meta", {})
+    check(meta.get("name") == "VS Code 2026 UI", "VS Code UI palette must come from the 2026 themes")
+    check(bool(meta.get("vscodeVersion")), "VS Code UI palette is missing its version")
+    for mode in ("light", "dark"):
+        colors = ui.get(mode, {})
+        check(len(colors) > 300, f"VS Code UI palette {mode} has too few colours")
+        for key, value in colors.items():
+            check(
+                isinstance(value, str) and HEX_COLOR.match(value) is not None,
+                f"invalid VS Code UI colour {mode}/{key}={value!r}",
+            )
+        for required in (
+            "sideBar.background",
+            "activityBar.background",
+            "titleBar.activeBackground",
+            "statusBar.background",
+            "panel.background",
+            "tab.inactiveBackground",
+            "focusBorder",
+        ):
+            check(required in colors, f"VS Code UI palette {mode} is missing {required}")
+    return ui
+
+
+def validate_vscode(palette: dict, vscode_ui: dict) -> tuple[int, int]:
     theme_count = 0
     rule_count = 0
     for mode, label in (("light", "Light"), ("dark", "Dark")):
@@ -147,6 +174,30 @@ def validate_vscode(palette: dict) -> tuple[int, int]:
             colors.get("editor.foreground") == palette["themes"][mode]["roles"]["plain"],
             f"{path.name}: editor.foreground does not match the Xcode palette",
         )
+        check(
+            colors.get("editor.lineHighlightBackground") == palette["themes"][mode]["editor"]["currentLine"],
+            f"{path.name}: editor.lineHighlightBackground does not match the Xcode palette",
+        )
+        check(
+            colors.get("editor.selectionBackground") == palette["themes"][mode]["editor"]["selection"],
+            f"{path.name}: editor.selectionBackground does not match the Xcode palette",
+        )
+        check(
+            colors.get("terminal.background") == palette["themes"][mode]["editor"]["background"],
+            f"{path.name}: terminal.background must match the Xcode editor background",
+        )
+        for ui_key in (
+            "sideBar.background",
+            "activityBar.background",
+            "titleBar.activeBackground",
+            "statusBar.background",
+            "panel.background",
+            "tab.inactiveBackground",
+        ):
+            check(
+                colors.get(ui_key) == vscode_ui[mode].get(ui_key),
+                f"{path.name}: {ui_key} must come from the VS Code 2026 UI",
+            )
 
         token_colors = theme.get("tokenColors", [])
         check(isinstance(token_colors, list) and len(token_colors) > 30, f"{path.name}: too few token rules")
@@ -409,7 +460,8 @@ def validate_pycharm_zip() -> str | None:
 
 def main() -> int:
     palette = validate_palette()
-    theme_count, rule_count = validate_vscode(palette)
+    vscode_ui = validate_vscode_ui()
+    theme_count, rule_count = validate_vscode(palette, vscode_ui)
     package_themes = validate_package()
     scheme_count, attribute_count = validate_icls(palette)
     vsix = validate_vsix()
@@ -422,7 +474,10 @@ def main() -> int:
         return 1
 
     print(f"Palette : Xcode {palette['meta']['xcodeVersion']} ({palette['meta']['xcodeBuild']})")
-    print(f"VS Code : {theme_count} themes, {rule_count} token rules, {package_themes} contributed")
+    print(
+        f"VS Code : {theme_count} themes, {rule_count} token rules, {package_themes} contributed; "
+        f"UI from VS Code {vscode_ui['meta']['vscodeVersion']}"
+    )
     print(f"PyCharm : {scheme_count} schemes, {attribute_count} attributes")
     if vsix:
         print(f"VSIX    : {vsix}")

@@ -62,6 +62,10 @@ PyCharm 不会从 `.icls` 中设置字体。建议：
 
 ## 与 VS Code 版本一致
 
+> VS Code 侧的窗口 UI 使用其内置的 2026 Light/Dark 配色；PyCharm 侧只提供
+> 编辑器配色方案，不修改 IDE 的窗口皮肤。
+
+
 两个平台使用同一份 `palette/xcode-27.2.json` 生成，语法颜色完全一致：
 
 | 元素 | Light | Dark |
