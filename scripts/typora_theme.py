@@ -644,8 +644,7 @@ content,
 }
 
 #typora-sidebar {
-    border-right: 1px solid var(--window-border-color);
-    border-bottom: 0;
+    border: 0;
 }
 
 #typora-sidebar .sidebar-footer {
@@ -811,27 +810,8 @@ footer.ty-footer .footer-btn:hover {
     color: var(--control-text-hover-color);
 }
 
-/* Scrollbars */
-::-webkit-scrollbar {
-    width: 12px;
-    height: 10px;
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: $scrollbar;
-    background-clip: padding-box;
-    border-left: 4px solid transparent;
-    border-radius: 8px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: $scrollbar_hover;
-}
-
-::-webkit-scrollbar-corner {
-    background: transparent;
-}
+/* Keep Typora's native scrollbars; global scrollbar styling forces a
+   horizontal bar onto the empty sidebar. */
 
 /* Print keeps a light page even for the dark theme */
 @media print {
