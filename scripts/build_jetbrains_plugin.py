@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JETBRAINS_DIR = ROOT / "jetbrains"
 PLUGIN_DIR = ROOT / "jetbrains-plugin"
 DIST_DIR = ROOT / "dist"
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 
 THEMES = (
     {

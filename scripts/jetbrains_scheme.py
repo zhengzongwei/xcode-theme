@@ -80,6 +80,11 @@ def build_scheme(mode: str, palette: dict[str, Any]) -> str:
     label = "Light" if mode == "light" else "Dark"
     parent = "Default" if mode == "light" else "Darcula"
 
+    if mode == "light":
+        vcs_annotations = ("#D6E2F2", "#E4ECF8", "#EFF4FA", "#F7F9FC", "#FBFCFE")
+    else:
+        vcs_annotations = ("#2C3A4D", "#283444", "#242F3C", "#212932", "#1F242B")
+
     colors: dict[str, str] = {
         "CARET_COLOR": ui["accent"],
         "CARET_ROW_COLOR": editor["currentLine"],
@@ -133,11 +138,11 @@ def build_scheme(mode: str, palette: dict[str, Any]) -> str:
         "FILESTATUS_addedOutside": ui["success"],
         "FILESTATUS_changelistConflict": ui["error"],
         "FILESTATUS_modifiedOutside": ui["modified"],
-        "VCS_ANNOTATIONS_COLOR_1": role["keyword"],
-        "VCS_ANNOTATIONS_COLOR_2": role["type"],
-        "VCS_ANNOTATIONS_COLOR_3": role["function"],
-        "VCS_ANNOTATIONS_COLOR_4": role["attribute"],
-        "VCS_ANNOTATIONS_COLOR_5": role["string"],
+        "VCS_ANNOTATIONS_COLOR_1": vcs_annotations[0],
+        "VCS_ANNOTATIONS_COLOR_2": vcs_annotations[1],
+        "VCS_ANNOTATIONS_COLOR_3": vcs_annotations[2],
+        "VCS_ANNOTATIONS_COLOR_4": vcs_annotations[3],
+        "VCS_ANNOTATIONS_COLOR_5": vcs_annotations[4],
     }
 
     def attr(

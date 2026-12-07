@@ -38,8 +38,8 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 | --- | --- | --- |
 | VS Code | `dist/xcode-theme-1.4.2.vsix` | 扩展面板 → `...` → *Install from VSIX* |
 | VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.4.2.vsix` |
-| JetBrains 插件（推荐） | `dist/xcode-theme-jetbrains-plugin-1.0.3.zip` | Settings → Plugins → 齿轮 → Install Plugin from Disk |
-| JetBrains 插件（备用） | `dist/xcode-theme-jetbrains-plugin-1.0.3.jar` | 同一入口直接选择 JAR |
+| JetBrains 插件（推荐） | `dist/xcode-theme-jetbrains-plugin-1.0.4.zip` | Settings → Plugins → 齿轮 → Install Plugin from Disk |
+| JetBrains 插件（备用） | `dist/xcode-theme-jetbrains-plugin-1.0.4.jar` | 同一入口直接选择 JAR |
 | JetBrains .icls（备用） | `dist/xcode-theme-icls.zip` | 解压后按下方说明导入 |
 | JetBrains | `jetbrains/xcode-light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
 | JetBrains | `jetbrains/xcode-dark.icls` | 同上 |

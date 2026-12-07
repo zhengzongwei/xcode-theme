@@ -12,8 +12,8 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 插件包 | `../dist/xcode-theme-jetbrains-plugin-1.0.3.zip` |
-| 备用 JAR | `../dist/xcode-theme-jetbrains-plugin-1.0.3.jar` |
+| 插件包 | `../dist/xcode-theme-jetbrains-plugin-1.0.4.zip` |
+| 备用 JAR | `../dist/xcode-theme-jetbrains-plugin-1.0.4.jar` |
 | 要求 | JetBrains IDE 2026.3（build 263，Islands UI） |
 | UI 主题 | `xcode-light` / `xcode-dark` |
 | 编辑器方案 | `xcode-light` / `xcode-dark` |
@@ -24,11 +24,11 @@ Xcode 的亮/暗代码配色。
 
 ### 安装
 
-1. 下载 `../dist/xcode-theme-jetbrains-plugin-1.0.3.zip`。
+1. 下载 `../dist/xcode-theme-jetbrains-plugin-1.0.4.zip`。
 2. 打开 **Settings / Preferences** → **Plugins**。
 3. 点击右上角齿轮 → **Install Plugin from Disk...**，选择该 ZIP。
 4. 如果提示“无法加载插件描述符”，改用同目录的
-   `../dist/xcode-theme-jetbrains-plugin-1.0.3.jar`。
+   `../dist/xcode-theme-jetbrains-plugin-1.0.4.jar`。
 5. 重启 IDE。
 6. 打开 **Settings → Appearance & Behavior → Appearance**，在 **Theme** 中
    选择：
@@ -40,6 +40,8 @@ Xcode 的亮/暗代码配色。
 
 ### 兼容说明
 
+- **Git 注解 / Annotate**：blame 背景改为柔和的蓝灰渐变（`#D6E2F2` → `#FBFCFE`
+  亮色，`#2C3A4D` → `#1F242B` 暗色），不再使用高饱和紫色/绿色块。
 - 插件只依赖 `com.intellij.modules.lang` 和平台自带的 Islands 主题，
   因此 PyCharm、IntelliJ IDEA、GoLand、WebStorm 等 2026.3 IDE 都可以安装。
 - 编辑器方案里的 `PY.*` 属性只会被 Python 插件使用；在 GoLand/IDEA 中

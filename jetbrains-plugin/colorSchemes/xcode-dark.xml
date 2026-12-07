@@ -50,11 +50,11 @@
     <option name="ScrollBar.hoverThumbColor" value="FFFFFF40" />
     <option name="ScrollBar.thumbColor" value="FFFFFF26" />
     <option name="TEARLINE_COLOR" value="34343B" />
-    <option name="VCS_ANNOTATIONS_COLOR_1" value="FC5FA3" />
-    <option name="VCS_ANNOTATIONS_COLOR_2" value="9EF1DD" />
-    <option name="VCS_ANNOTATIONS_COLOR_3" value="67B7A4" />
-    <option name="VCS_ANNOTATIONS_COLOR_4" value="BF8555" />
-    <option name="VCS_ANNOTATIONS_COLOR_5" value="FC6A5D" />
+    <option name="VCS_ANNOTATIONS_COLOR_1" value="2C3A4D" />
+    <option name="VCS_ANNOTATIONS_COLOR_2" value="283444" />
+    <option name="VCS_ANNOTATIONS_COLOR_3" value="242F3C" />
+    <option name="VCS_ANNOTATIONS_COLOR_4" value="212932" />
+    <option name="VCS_ANNOTATIONS_COLOR_5" value="1F242B" />
     <option name="VISUAL_INDENT_GUIDE" value="262A31" />
     <option name="WHITESPACES" value="424D5B" />
     <option name="WHITESPACES_MODIFIED_LINES_COLOR" value="BF8555" />

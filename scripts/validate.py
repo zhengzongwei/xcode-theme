@@ -532,7 +532,7 @@ def validate_jetbrains_plugin() -> str | None:
         check(descriptor.tag == "idea-plugin", f"{path.name}: invalid plugin descriptor")
         check(descriptor.findtext("id") == "com.zhengzongwei.xcode-theme", f"{path.name}: invalid plugin id")
         check(descriptor.findtext("name") == "xcode-theme", f"{path.name}: invalid plugin name")
-        check(descriptor.findtext("version") == "1.0.3", f"{path.name}: invalid plugin version")
+        check(descriptor.findtext("version") == "1.0.4", f"{path.name}: invalid plugin version")
         idea_version = descriptor.find("idea-version")
         check(idea_version is not None and idea_version.get("since-build") == "263", f"{path.name}: invalid idea-version")
 

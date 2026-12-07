@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.zhengzongwei.xcode-theme</id>
   <name>xcode-theme</name>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
   <vendor>zhengzongwei</vendor>
   <category>UI</category>
   <idea-version since-build="263" until-build="263.*" />
@@ -27,6 +27,10 @@
   ]]></description>
 
   <change-notes><![CDATA[
+    <p><b>1.0.4</b></p>
+    <ul>
+      <li>Softer blue-grey VCS annotation backgrounds for Git blame.</li>
+    </ul>
     <p><b>1.0.3</b></p>
     <ul>
       <li>Rename the UI themes to xcode-light / xcode-dark.</li>

@@ -15,12 +15,12 @@ descriptors that inherit the built-in Islands themes via `parentTheme`, and
 packages them as both a plugin ZIP and a bare JAR:
 
 ```text
-dist/xcode-theme-jetbrains-plugin-1.0.3.zip
+dist/xcode-theme-jetbrains-plugin-1.0.4.zip
 └── xcode-theme/
     ├── lib/xcode-theme-jetbrains.jar
     └── LICENSE
 
-dist/xcode-theme-jetbrains-plugin-1.0.3.jar   (fallback)
+dist/xcode-theme-jetbrains-plugin-1.0.4.jar   (fallback)
 ```
 
 ## Install
