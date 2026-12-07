@@ -89,7 +89,7 @@ IDE 不会从插件或 `.icls` 中设置字体。建议：
 ## 与 VS Code 版本一致
 
 VS Code 侧工作台使用其内置的 2026 Light/Dark 配色，代码区域使用 Xcode；
-JetBrains 插件则使用 Islands UI + 同一套 Xcode 代码配色。两个平台的语法颜色
+JetBrains 插件则使用 Islands UI + 同一套 Xcode 代码配色。各平台的语法颜色
 来自同一份 `palette/xcode-27.2.json`：
 
 | 元素 | Light | Dark |

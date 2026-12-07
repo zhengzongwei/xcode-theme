@@ -120,8 +120,7 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── colorSchemes/*.xml
 │   └── themes/*.theme.json
 ├── typora/
-│   ├── xcode-theme-light.css
-│   ├── xcode-theme-dark.css
+│   ├── xcode-theme.css
 │   └── README.md
 ├── preview/                     # README 预览图
 ├── dist/                        # 打包产物
