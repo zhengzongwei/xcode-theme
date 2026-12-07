@@ -667,6 +667,27 @@ content,
     border-left: 0;
 }
 
+/* Tree mode: Typora draws the selection/underline on .file-node-background. */
+#typora-sidebar .file-list-item,
+#typora-sidebar .file-list-item *,
+#typora-sidebar .file-node-content,
+#typora-sidebar .file-node-content *,
+#typora-sidebar .file-node-background,
+#typora-sidebar .file-list-item-file-name {
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#typora-sidebar .file-tree-node.active > .file-node-content,
+#typora-sidebar .file-tree-node.active > .file-node-background,
+#typora-sidebar .file-tree-node.select > .file-node-background {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 #typora-sidebar .file-list-item:hover,
 #typora-sidebar .file-node-content:hover,
 #typora-sidebar .file-node-content:hover .file-node-background {
