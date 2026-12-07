@@ -42,6 +42,7 @@ CSS_TEMPLATE = Template(
     --xcode-inline-bg: $inline_bg;
     --xcode-table-head: $table_head;
     --xcode-table-alt: $table_alt;
+    --xcode-table-border: $table_border;
     --xcode-blockquote-bg: $blockquote_bg;
     --xcode-muted: $muted;
     --xcode-link: $link;
@@ -973,8 +974,9 @@ def build_css(mode: str, palette: dict, vscode_ui: dict) -> str:
         "border_strong": "#D9D9DE" if is_light else "#3A3A3C",
         "code_bg": "#F5F5F5" if is_light else "#1F1F24",
         "inline_bg": "#F2F2F2" if is_light else "#2A2A30",
-        "table_head": "#F2F2F2" if is_light else "#2A2A30",
+        "table_head": "#F7F7F7" if is_light else "#2A2A30",
         "table_alt": "#FAFAFA" if is_light else "#232327",
+        "table_border": "#C7C7CC" if is_light else "#3A3A3C",
         "blockquote_bg": "#F8F8FB" if is_light else "#232326",
         "muted": roles["comment"],
         "link": roles["url"],
