@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from typora_theme import build_css  # noqa: E402
+from typora_theme import build_auto_css  # noqa: E402
 
 TYPORA_DIR = ROOT / "typora"
 DIST_DIR = ROOT / "dist"
@@ -30,17 +30,15 @@ def main() -> int:
     palette = json.loads(PALETTE.read_text())
     vscode_ui = json.loads(VSCODE_UI.read_text())
     TYPORA_DIR.mkdir(parents=True, exist_ok=True)
-    for mode in ("light", "dark"):
-        css = build_css(mode, palette, vscode_ui)
-        path = TYPORA_DIR / f"xcode-theme-{mode}.css"
-        path.write_text(css)
-        print(f"Wrote {path.relative_to(ROOT)}")
+    css = build_auto_css(palette, vscode_ui)
+    path = TYPORA_DIR / "xcode-theme.css"
+    path.write_text(css)
+    print(f"Wrote {path.relative_to(ROOT)}")
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     out = DIST_DIR / "xcode-theme-typora.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
-        for name in ("xcode-theme-light.css", "xcode-theme-dark.css"):
-            write_zip_entry(zf, name, (TYPORA_DIR / name).read_bytes())
+        write_zip_entry(zf, "xcode-theme.css", (TYPORA_DIR / "xcode-theme.css").read_bytes())
         write_zip_entry(zf, "README.md", (TYPORA_DIR / "README.md").read_bytes())
         write_zip_entry(zf, "LICENSE", (ROOT / "LICENSE").read_bytes())
     print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.1f} KiB)")

@@ -23,7 +23,7 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 - **三个平台**：
   - VS Code 扩展，可直接安装 `.vsix`；
   - JetBrains 插件，提供 **Islands Light/Dark + Xcode 配色** 的 UI 主题，另附独立 `.icls`；
-  - Typora 亮/暗 CSS 主题，覆盖 Markdown 预览、代码块、侧边栏和源码模式。
+  - Typora 单文件 CSS 主题，亮/暗自动切换，覆盖 Markdown 预览、代码块、侧边栏和源码模式。
 - **VS Code 原生 UI + Xcode 代码色**：工作台使用 VS Code 2026 亮/暗主题的
   UI 颜色；编辑器背景、选区、当前行、行号和语法颜色使用 Xcode。
 - **区分系统符号与项目符号**：SDK 类型/函数/变量使用 Xcode 的紫色系，
@@ -44,8 +44,7 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 | JetBrains | `jetbrains/xcode-light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
 | JetBrains | `jetbrains/xcode-dark.icls` | 同上 |
 | Typora | `dist/xcode-theme-typora.zip` | 解压到 Typora 主题目录 |
-| Typora | `typora/xcode-theme-light.css` | Preferences → Appearance → Open Theme Folder |
-| Typora | `typora/xcode-theme-dark.css` | 同上 |
+| Typora | `typora/xcode-theme.css` | Preferences → Appearance → Open Theme Folder |
 
 选择主题：
 
@@ -54,7 +53,7 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
   `xcode-light` 或 `xcode-dark`；编辑器配色会自动切换到
   `xcode-light` / `xcode-dark`。
 - JetBrains .icls：Settings → Editor → Color Scheme → 选择 `xcode-light` / `xcode-dark`。
-- Typora：菜单 **Themes** → `xcode-theme-light` / `xcode-theme-dark`。
+- Typora：菜单 **Themes** → `xcode-theme`；Appearance 选 **System** 即可自动明暗。
 
 更详细的安装说明见 [vscode/README.md](vscode/README.md)、
 [jetbrains/README.md](jetbrains/README.md) 和 [typora/README.md](typora/README.md)。
@@ -185,14 +184,17 @@ JetBrains 插件不是重新画一套 UI，而是复用内置 Islands 主题：
 
 ### 5. Typora：CSS 主题
 
-Typora 使用单文件 CSS 主题。`scripts/typora_theme.py` 用同一份 palette 生成：
+Typora 使用单文件 CSS 主题。`scripts/typora_theme.py` 用同一份 palette 生成
+`typora/xcode-theme.css`：
 
-- `typora/xcode-theme-light.css`
-- `typora/xcode-theme-dark.css`
+- 亮色变量作为基础；
+- 通过 `@media (prefers-dark-interface), (prefers-color-scheme: dark)` 覆盖
+  为暗色变量；
+- 编辑器背景、代码块 token 颜色、当前行、选区、行号来自 Xcode；侧边栏、
+  菜单、搜索框等使用 VS Code 2026 Light/Dark 的 UI 颜色。
 
-编辑器背景、代码块 token 颜色、当前行、选区、行号来自 Xcode；侧边栏、菜单、
-搜索框等使用 VS Code 2026 Light/Dark 的 UI 颜色。暗色主题通过深色背景让
-Typora 自动识别为 dark theme。
+因此只需要安装一个主题，Typora 的 Appearance 设为 **System** 时会跟随系统
+自动切换明暗。
 
 ### 6. 校验
 
@@ -247,8 +249,8 @@ python3 scripts/validate.py
   适合日常使用；独立 `.icls` 则跨 PyCharm/IntelliJ/CLion/GoLand 通用，
   适合只想要编辑器配色的场景。
 - **Typora 用 CSS 变量映射**：Typora 没有工作台概念，因此用 2026 UI 的
-  侧边栏/菜单颜色搭配 Xcode 的编辑器与代码 token 颜色；代码块和源码模式
-  使用同一套 `.cm-*` 映射。
+  侧边栏/菜单颜色搭配 Xcode 的编辑器与代码 token 颜色；亮暗通过媒体查询
+  切换同一组 CSS 变量，只安装一个主题文件。
 
 ## 兼容性
 
@@ -256,8 +258,8 @@ python3 scripts/validate.py
   更低版本会忽略不认识的 2026 颜色键，但代码配色仍然生效。
 - **JetBrains 插件**：2026.3（build 263，Islands UI，PyCharm/IDEA/GoLand/WebStorm 等）；依赖内置 Islands 主题。
 - **JetBrains .icls**：2023.3+；按 PyCharm 2026.3 的 `PyHighlighter` 键名核对，其他 IDE 忽略 Python 专属属性。
-- **Typora**：1.x（按 Typora 1.14.18 的主题 CSS 结构核对）；亮/暗主题在
-  **Themes** 菜单手动选择。
+- **Typora**：1.x（按 Typora 1.14.18 的主题 CSS 结构核对）；Appearance 设为
+  **System** 时自动跟随系统亮暗。
 
 ## License
 

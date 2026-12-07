@@ -6,8 +6,8 @@ from string import Template
 
 CSS_TEMPLATE = Template(
     r"""/*
- * xcode-theme · $label
- * Code colors: Xcode 27.2 (27B52) Default ($label)
+ * xcode-theme · Light / Dark (automatic)
+ * Code colors: Xcode 27.2 (27B52) Default (Light / Dark)
  * UI colors: VS Code 2026 Light/Dark
  * Unofficial theme; not affiliated with Apple.
  */
@@ -729,3 +729,20 @@ def build_css(mode: str, palette: dict, vscode_ui: dict) -> str:
         "success": "#1A7F37" if is_light else "#30D158",
     }
     return CSS_TEMPLATE.substitute(colors)
+
+
+def build_auto_css(palette: dict, vscode_ui: dict) -> str:
+    """Return one CSS file with a light base and a media-query dark override."""
+    light = build_css("light", palette, vscode_ui)
+    dark = build_css("dark", palette, vscode_ui)
+    start = dark.index(":root {")
+    end = dark.index("\n}", start) + 2
+    dark_root = dark[start:end]
+    indented = "\n".join("    " + line if line.strip() else line for line in dark_root.splitlines())
+    return (
+        light
+        + "\n\n/* Automatic dark mode: follows the Typora/OS appearance. */\n"
+        + "@media (prefers-dark-interface), (prefers-color-scheme: dark) {\n"
+        + indented
+        + "\n}\n"
+    )

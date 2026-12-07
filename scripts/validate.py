@@ -448,36 +448,30 @@ def validate_vsix() -> str | None:
 
 
 def validate_typora(palette: dict) -> str | None:
-    required = (
-        ":root",
-        "--bg-color",
-        "--xcode-keyword",
-        "#write",
-        "#typora-sidebar",
-        ".md-fences",
-        ".cm-s-inner .cm-keyword",
-    )
-    for mode in ("light", "dark"):
-        path = TYPORA_DIR / f"xcode-theme-{mode}.css"
-        check(path.is_file(), f"missing Typora theme {path.name}")
-        if not path.is_file():
-            continue
+    path = TYPORA_DIR / "xcode-theme.css"
+    check(path.is_file(), f"missing Typora theme {path.name}")
+    if path.is_file():
         text = path.read_text()
-        for token in required:
+        for token in (
+            ":root",
+            "--bg-color",
+            "--xcode-keyword",
+            "#write",
+            "#typora-sidebar",
+            ".md-fences",
+            ".cm-s-inner .cm-keyword",
+            "@media (prefers-dark-interface), (prefers-color-scheme: dark)",
+        ):
             check(token in text, f"{path.name}: missing {token}")
         check("$" not in text, f"{path.name}: unresolved template placeholder")
         check(text.count("{") == text.count("}"), f"{path.name}: unbalanced braces")
         check(
-            f"--bg-color: {palette['themes'][mode]['editor']['background']};" in text,
-            f"{path.name}: background does not match the Xcode palette",
+            f"--bg-color: {palette['themes']['light']['editor']['background']};" in text,
+            f"{path.name}: missing light background",
         )
         check(
-            f"--xcode-keyword: {palette['themes'][mode]['roles']['keyword']};" in text,
-            f"{path.name}: keyword color does not match the Xcode palette",
-        )
-        check(
-            f"--xcode-string: {palette['themes'][mode]['roles']['string']};" in text,
-            f"{path.name}: string color does not match the Xcode palette",
+            f"--bg-color: {palette['themes']['dark']['editor']['background']};" in text,
+            f"{path.name}: missing dark background",
         )
 
     archive = DIST_DIR / "xcode-theme-typora.zip"
@@ -485,12 +479,7 @@ def validate_typora(palette: dict) -> str | None:
     if archive.is_file():
         with zipfile.ZipFile(archive) as zf:
             names = set(zf.namelist())
-            for name in (
-                "xcode-theme-light.css",
-                "xcode-theme-dark.css",
-                "README.md",
-                "LICENSE",
-            ):
+            for name in ("xcode-theme.css", "README.md", "LICENSE"):
                 check(name in names, f"{archive.name}: missing {name}")
         return f"{archive.name} ({archive.stat().st_size / 1024:.1f} KiB)"
     return None

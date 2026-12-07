@@ -1,6 +1,6 @@
 /*
- * xcode-theme · Light
- * Code colors: Xcode 27.2 (27B52) Default (Light)
+ * xcode-theme · Light / Dark (automatic)
+ * Code colors: Xcode 27.2 (27B52) Default (Light / Dark)
  * UI colors: VS Code 2026 Light/Dark
  * Unofficial theme; not affiliated with Apple.
  */
@@ -660,5 +660,73 @@ footer.ty-footer .footer-btn:hover {
     #write {
         background: #FFFFFF !important;
         color: #262626 !important;
+    }
+}
+
+
+/* Automatic dark mode: follows the Typora/OS appearance. */
+@media (prefers-dark-interface), (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #1F1F24;
+        --side-bar-bg-color: #191A1B;
+        --text-color: #DDDDDE;
+        --control-text-color: #8C8C8C;
+        --control-text-hover-color: #BFBFBF;
+        --select-text-bg-color: #515B70;
+        --select-text-font-color: #DDDDDE;
+        --search-select-bg-color: #515B70;
+        --search-select-text-color: #DDDDDE;
+        --active-file-bg-color: #FFFFFF22;
+        --active-file-text-color: #EDEDED;
+        --active-file-border-color: #297AA0;
+        --item-hover-bg-color: #FFFFFF14;
+        --item-hover-text-color: #DDDDDE;
+        --primary-color: #297AA0;
+        --window-border: 1px solid #2A2B2C;
+        --window-border-color: #2A2B2C;
+        --rawblock-edit-panel-bd: #2A2B2C;
+        --monospace: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+        --xcode-bg: #1F1F24;
+        --xcode-sidebar: #191A1B;
+        --xcode-text: #DDDDDE;
+        --xcode-border: #2A2B2C;
+        --xcode-border-strong: #2A2B2C;
+        --xcode-code-bg: #232327;
+        --xcode-inline-bg: #2C2C31;
+        --xcode-table-head: #232327;
+        --xcode-table-alt: #232327;
+        --xcode-blockquote-bg: #232326;
+        --xcode-muted: #6C7986;
+        --xcode-link: #5482FF;
+        --xcode-inline-code: #FC5FA3;
+        --xcode-selection: #515B70;
+        --xcode-current-line: #23252B;
+        --xcode-line-number: #6C7986;
+        --xcode-mark-bg: #FFD60A40;
+
+        --xcode-keyword: #FC5FA3;
+        --xcode-string: #FC6A5D;
+        --xcode-number: #D0BF69;
+        --xcode-comment: #6C7986;
+        --xcode-type: #9EF1DD;
+        --xcode-type-system: #D0A8FF;
+        --xcode-function: #67B7A4;
+        --xcode-variable: #67B7A4;
+        --xcode-attribute: #BF8555;
+        --xcode-preprocessor: #FD8F3F;
+        --xcode-error: #FF6B60;
+        --xcode-success: #30D158;
+
+        --code-bg: #232327;
+        --inline-code-bg: #2C2C31;
+        --table-head-bg: #232327;
+        --border-color: #2A2B2C;
+        --menu-bg: #202122;
+        --menu-text: #BFBFBF;
+        --menu-border: #2A2B2C;
+        --menu-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        --menu-item-hover: #3994BC26;
+        --menu-divider: #2A2B2C;
     }
 }
