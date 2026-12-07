@@ -638,12 +638,23 @@ content,
 
 #typora-sidebar {
     border-right: 1px solid var(--window-border-color);
+    border-bottom: 0;
 }
 
 #typora-sidebar .sidebar-footer {
-    background: var(--side-bar-bg-color);
-    border-top: 1px solid var(--window-border-color);
+    background: transparent;
+    border: 0;
     color: var(--control-text-color);
+}
+
+#typora-sidebar .sidebar-tabs,
+#typora-sidebar .sidebar-content,
+#typora-sidebar .sidebar-content-content,
+#typora-sidebar #file-library,
+#typora-sidebar #file-library-tree,
+#typora-sidebar #file-library-list {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
 }
 
 #typora-sidebar .file-list-item,
