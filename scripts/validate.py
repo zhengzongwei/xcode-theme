@@ -286,14 +286,14 @@ def validate_icls(palette: dict) -> tuple[int, int]:
     attribute_count = 0
     names: set[str] = set()
     for mode, label, parent in (("light", "Light", "Default"), ("dark", "Dark", "Darcula")):
-        path = JETBRAINS_DIR / f"xcode-theme {label}.icls"
+        path = JETBRAINS_DIR / f"xcode-{label.lower()}.icls"
         check(path.is_file(), f"missing JetBrains scheme {path.name}")
         if not path.is_file():
             continue
         root = ET.parse(path).getroot()
         scheme_count += 1
         check(root.tag == "scheme", f"{path.name}: root element must be <scheme>")
-        check(root.get("name") == f"xcode-theme {label}", f"{path.name}: unexpected scheme name")
+        check(root.get("name") == f"xcode-{label.lower()}", f"{path.name}: unexpected scheme name")
         check(root.get("parent_scheme") == parent, f"{path.name}: parent_scheme must be {parent}")
         check(root.get("name") not in names, f"{path.name}: duplicate scheme name")
         names.add(root.get("name", ""))
@@ -503,10 +503,10 @@ def validate_jetbrains_icls() -> str | None:
     path = candidates[-1]
     with zipfile.ZipFile(path) as zf:
         names = set(zf.namelist())
-        for required in ("xcode-theme Light.icls", "xcode-theme Dark.icls", "INSTALL.txt", "LICENSE"):
+        for required in ("xcode-light.icls", "xcode-dark.icls", "INSTALL.txt", "LICENSE"):
             check(required in names, f"{path.name}: missing {required}")
-        ET.fromstring(zf.read("xcode-theme Light.icls"))
-        ET.fromstring(zf.read("xcode-theme Dark.icls"))
+        ET.fromstring(zf.read("xcode-light.icls"))
+        ET.fromstring(zf.read("xcode-dark.icls"))
     return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
 
 
@@ -532,8 +532,8 @@ def validate_jetbrains_plugin() -> str | None:
         for required in (
             "META-INF/plugin.xml",
             "META-INF/pluginIcon.svg",
-            "colorSchemes/xcode-theme-light.xml",
-            "colorSchemes/xcode-theme-dark.xml",
+            "colorSchemes/xcode-light.xml",
+            "colorSchemes/xcode-dark.xml",
             "themes/xcode-theme-islands-light.theme.json",
             "themes/xcode-theme-islands-dark.theme.json",
         ):
@@ -543,7 +543,7 @@ def validate_jetbrains_plugin() -> str | None:
         check(descriptor.tag == "idea-plugin", f"{path.name}: invalid plugin descriptor")
         check(descriptor.findtext("id") == "com.zhengzongwei.xcode-theme", f"{path.name}: invalid plugin id")
         check(descriptor.findtext("name") == "xcode-theme", f"{path.name}: invalid plugin name")
-        check(descriptor.findtext("version") == "1.0.2", f"{path.name}: invalid plugin version")
+        check(descriptor.findtext("version") == "1.0.3", f"{path.name}: invalid plugin version")
         idea_version = descriptor.find("idea-version")
         check(idea_version is not None and idea_version.get("since-build") == "263", f"{path.name}: invalid idea-version")
 
@@ -562,7 +562,7 @@ def validate_jetbrains_plugin() -> str | None:
                     scheme_root.get("name") == scheme_id,
                     f"{path.name}: scheme id {scheme_id!r} != name {scheme_root.get('name')!r}",
                 )
-        check(schemes == {"xcode-theme Light", "xcode-theme Dark"}, f"{path.name}: unexpected bundled schemes")
+        check(schemes == {"xcode-light", "xcode-dark"}, f"{path.name}: unexpected bundled schemes")
 
         themes = []
         for exp in descriptor.iter():
@@ -577,11 +577,11 @@ def validate_jetbrains_plugin() -> str | None:
         for theme_path, theme in themes:
             mode = "light" if "light" in theme_path else "dark"
             expected_parent = "Islands Light" if mode == "light" else "Islands Dark"
-            expected_scheme = f"xcode-theme {'Light' if mode == 'light' else 'Dark'}"
+            expected_scheme = f"xcode-{'light' if mode == 'light' else 'dark'}"
             check(theme.get("dark") is (mode == "dark"), f"{path.name}: wrong dark flag for {mode}")
             check(theme.get("parentTheme") == expected_parent, f"{path.name}: wrong parent theme for {mode}")
             check(theme.get("editorScheme") == expected_scheme, f"{path.name}: wrong editor scheme for {mode}")
-            check(theme.get("name", "").endswith("(xcode-theme)"), f"{path.name}: wrong theme name for {mode}")
+            check(theme.get("name") == f"xcode-{mode}", f"{path.name}: wrong theme name for {mode}")
     return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
 
 

@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.only in (None, "jetbrains"):
         for mode, label in (("light", "Light"), ("dark", "Dark")):
             scheme = build_scheme(mode, palette)
-            path = JETBRAINS_DIR / f"xcode-theme {label}.icls"
+            path = JETBRAINS_DIR / f"xcode-{label.lower()}.icls"
             path.write_text(scheme)
             print(f"Wrote {path.relative_to(ROOT)}")
 

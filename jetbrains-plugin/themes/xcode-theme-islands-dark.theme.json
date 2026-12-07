@@ -1,7 +1,7 @@
 {
-  "name": "Islands Dark (xcode-theme)",
+  "name": "xcode-dark",
   "dark": true,
   "author": "zhengzongwei",
   "parentTheme": "Islands Dark",
-  "editorScheme": "xcode-theme Dark"
+  "editorScheme": "xcode-dark"
 }

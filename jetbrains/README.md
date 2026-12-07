@@ -6,37 +6,37 @@
 - **Islands 窗口 UI + Xcode 27.2 编辑器配色**
 - 同一个插件在 PyCharm、IDEA、GoLand 等 IDE 中通用，不绑定某一个产品
 
-![xcode-theme Light](../preview/light.png)
+![xcode-light](../preview/light.png)
 
 ## 插件（推荐）
 
 | 项目 | 值 |
 | --- | --- |
-| 插件包 | `../dist/xcode-theme-jetbrains-plugin-1.0.2.zip` |
-| 备用 JAR | `../dist/xcode-theme-jetbrains-plugin-1.0.2.jar` |
+| 插件包 | `../dist/xcode-theme-jetbrains-plugin-1.0.3.zip` |
+| 备用 JAR | `../dist/xcode-theme-jetbrains-plugin-1.0.3.jar` |
 | 要求 | JetBrains IDE 2026.3（build 263，Islands UI） |
-| UI 主题 | `Islands Light (xcode-theme)` / `Islands Dark (xcode-theme)` |
-| 编辑器方案 | `xcode-theme Light` / `xcode-theme Dark` |
+| UI 主题 | `xcode-light` / `xcode-dark` |
+| 编辑器方案 | `xcode-light` / `xcode-dark` |
 
 插件复用 IDE 自带的 **Islands** 主题，只把 `editorScheme` 指向 Xcode 配色。
-选择 Islands 主题时，窗口、侧边栏、工具栏保持 Islands 原样，编辑器自动变成
+选择这两个主题时，窗口、侧边栏、工具栏保持 Islands 原样，编辑器自动变成
 Xcode 的亮/暗代码配色。
 
 ### 安装
 
-1. 下载 `../dist/xcode-theme-jetbrains-plugin-1.0.2.zip`。
+1. 下载 `../dist/xcode-theme-jetbrains-plugin-1.0.3.zip`。
 2. 打开 **Settings / Preferences** → **Plugins**。
 3. 点击右上角齿轮 → **Install Plugin from Disk...**，选择该 ZIP。
 4. 如果提示“无法加载插件描述符”，改用同目录的
-   `../dist/xcode-theme-jetbrains-plugin-1.0.2.jar`。
+   `../dist/xcode-theme-jetbrains-plugin-1.0.3.jar`。
 5. 重启 IDE。
 6. 打开 **Settings → Appearance & Behavior → Appearance**，在 **Theme** 中
    选择：
-   - `Islands Light (xcode-theme)`
-   - `Islands Dark (xcode-theme)`
+   - `xcode-light`
+   - `xcode-dark`
 
 选择主题后，**Editor → Color Scheme** 会自动切换到对应的
-`xcode-theme Light/Dark`。如果之前手动改过配色，重新选择一次主题即可。
+`xcode-light` / `xcode-dark`。如果之前手动改过配色，重新选择一次主题即可。
 
 ### 兼容说明
 
@@ -55,14 +55,14 @@ JetBrains IDE：
 
 | 方案 | 文件 | 父方案 |
 | --- | --- | --- |
-| xcode-theme Light | `xcode-theme Light.icls` | `Default` |
-| xcode-theme Dark | `xcode-theme Dark.icls` | `Darcula` |
+| xcode-light | `xcode-light.icls` | `Default` |
+| xcode-dark | `xcode-dark.icls` | `Darcula` |
 
-![xcode-theme Dark](../preview/dark.png)
+![xcode-dark](../preview/dark.png)
 
 1. **Settings → Editor → Color Scheme**。
 2. 齿轮 → **Import Scheme...**，选择 `.icls`。
-3. 在 **Scheme** 下拉框选择 `xcode-theme Light` 或 `xcode-theme Dark`。
+3. 在 **Scheme** 下拉框选择 `xcode-light` 或 `xcode-dark`。
 
 也可以解压 `../dist/xcode-theme-icls.zip`，里面的 `INSTALL.txt` 包含同样步骤。
 

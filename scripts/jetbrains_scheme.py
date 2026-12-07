@@ -294,7 +294,7 @@ def build_scheme(mode: str, palette: dict[str, Any]) -> str:
     root = ET.Element(
         "scheme",
         {
-            "name": f"xcode-theme {label}",
+            "name": f"xcode-{label.lower()}",
             "version": "142",
             "parent_scheme": parent,
         },

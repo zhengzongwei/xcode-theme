@@ -15,19 +15,19 @@ descriptors that inherit the built-in Islands themes via `parentTheme`, and
 packages them as both a plugin ZIP and a bare JAR:
 
 ```text
-dist/xcode-theme-jetbrains-plugin-1.0.2.zip
+dist/xcode-theme-jetbrains-plugin-1.0.3.zip
 └── xcode-theme/
     ├── lib/xcode-theme-jetbrains.jar
     └── LICENSE
 
-dist/xcode-theme-jetbrains-plugin-1.0.2.jar   (fallback)
+dist/xcode-theme-jetbrains-plugin-1.0.3.jar   (fallback)
 ```
 
 ## Install
 
 Settings → Plugins → gear → **Install Plugin from Disk...** → select the ZIP
 (or the JAR fallback) → restart → **Appearance** → Theme →
-`Islands Light (xcode-theme)` / `Islands Dark (xcode-theme)`.
+`xcode-light` / `xcode-dark`.
 
 ## Notes
 

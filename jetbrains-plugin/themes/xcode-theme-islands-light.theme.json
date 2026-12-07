@@ -1,7 +1,7 @@
 {
-  "name": "Islands Light (xcode-theme)",
+  "name": "xcode-light",
   "dark": false,
   "author": "zhengzongwei",
   "parentTheme": "Islands Light",
-  "editorScheme": "xcode-theme Light"
+  "editorScheme": "xcode-light"
 }

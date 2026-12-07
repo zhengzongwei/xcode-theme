@@ -3,11 +3,11 @@
 
 The plugin is a plain JetBrains plugin ZIP (no Gradle needed):
 
-    xcode-theme-jetbrains-plugin-1.0.2.zip
+    xcode-theme-jetbrains-plugin-1.0.3.zip
     └── xcode-theme/lib/xcode-theme-jetbrains.jar
         ├── META-INF/plugin.xml
-        ├── colorSchemes/xcode-theme-light.xml
-        ├── colorSchemes/xcode-theme-dark.xml
+        ├── colorSchemes/xcode-light.xml
+        ├── colorSchemes/xcode-dark.xml
         └── themes/xcode-theme-islands-light.theme.json
             themes/xcode-theme-islands-dark.theme.json
 
@@ -26,22 +26,22 @@ ROOT = Path(__file__).resolve().parent.parent
 JETBRAINS_DIR = ROOT / "jetbrains"
 PLUGIN_DIR = ROOT / "jetbrains-plugin"
 DIST_DIR = ROOT / "dist"
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 
 THEMES = (
     {
-        "name": "Islands Light (xcode-theme)",
+        "name": "xcode-light",
         "dark": False,
         "author": "zhengzongwei",
         "parentTheme": "Islands Light",
-        "editorScheme": "xcode-theme Light",
+        "editorScheme": "xcode-light",
     },
     {
-        "name": "Islands Dark (xcode-theme)",
+        "name": "xcode-dark",
         "dark": True,
         "author": "zhengzongwei",
         "parentTheme": "Islands Dark",
-        "editorScheme": "xcode-theme Dark",
+        "editorScheme": "xcode-dark",
     },
 )
 
@@ -61,8 +61,8 @@ def main() -> int:
 
     # Copy the editor schemes under the names referenced by bundledColorScheme.
     for mode in ("Light", "Dark"):
-        source = JETBRAINS_DIR / f"xcode-theme {mode}.icls"
-        target = schemes_dir / f"xcode-theme-{mode.lower()}.xml"
+        source = JETBRAINS_DIR / f"xcode-{mode.lower()}.icls"
+        target = schemes_dir / f"xcode-{mode.lower()}.xml"
         target.write_bytes(source.read_bytes())
 
     # UI themes only add the Xcode editor scheme to the built-in Islands theme.
@@ -78,8 +78,8 @@ def main() -> int:
         for mode in ("light", "dark"):
             write_zip_entry(
                 jar,
-                f"colorSchemes/xcode-theme-{mode}.xml",
-                (schemes_dir / f"xcode-theme-{mode}.xml").read_bytes(),
+                f"colorSchemes/xcode-{mode}.xml",
+                (schemes_dir / f"xcode-{mode}.xml").read_bytes(),
             )
             write_zip_entry(
                 jar,

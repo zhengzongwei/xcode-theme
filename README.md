@@ -38,11 +38,11 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 | --- | --- | --- |
 | VS Code | `dist/xcode-theme-1.4.2.vsix` | 扩展面板 → `...` → *Install from VSIX* |
 | VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.4.2.vsix` |
-| JetBrains 插件（推荐） | `dist/xcode-theme-jetbrains-plugin-1.0.2.zip` | Settings → Plugins → 齿轮 → Install Plugin from Disk |
-| JetBrains 插件（备用） | `dist/xcode-theme-jetbrains-plugin-1.0.2.jar` | 同一入口直接选择 JAR |
+| JetBrains 插件（推荐） | `dist/xcode-theme-jetbrains-plugin-1.0.3.zip` | Settings → Plugins → 齿轮 → Install Plugin from Disk |
+| JetBrains 插件（备用） | `dist/xcode-theme-jetbrains-plugin-1.0.3.jar` | 同一入口直接选择 JAR |
 | JetBrains .icls（备用） | `dist/xcode-theme-icls.zip` | 解压后按下方说明导入 |
-| JetBrains | `jetbrains/xcode-theme Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
-| JetBrains | `jetbrains/xcode-theme Dark.icls` | 同上 |
+| JetBrains | `jetbrains/xcode-light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
+| JetBrains | `jetbrains/xcode-dark.icls` | 同上 |
 | Typora | `dist/xcode-theme-typora.zip` | 解压到 Typora 主题目录 |
 | Typora | `typora/xcode-theme-light.css` | Preferences → Appearance → Open Theme Folder |
 | Typora | `typora/xcode-theme-dark.css` | 同上 |
@@ -51,9 +51,9 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 
 - VS Code：`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T` → `xcode-theme Light` 或 `xcode-theme Dark`。
 - JetBrains 插件：Settings → Appearance & Behavior → Appearance → Theme →
-  `Islands Light (xcode-theme)` 或 `Islands Dark (xcode-theme)`；编辑器配色会
-  自动切换到 `xcode-theme Light/Dark`。
-- JetBrains .icls：Settings → Editor → Color Scheme → 选择 `xcode-theme Light/Dark`。
+  `xcode-light` 或 `xcode-dark`；编辑器配色会自动切换到
+  `xcode-light` / `xcode-dark`。
+- JetBrains .icls：Settings → Editor → Color Scheme → 选择 `xcode-light` / `xcode-dark`。
 - Typora：菜单 **Themes** → `xcode-theme-light` / `xcode-theme-dark`。
 
 更详细的安装说明见 [vscode/README.md](vscode/README.md)、
@@ -113,8 +113,8 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── themes/*.json
 │   └── README.md
 ├── jetbrains/
-│   ├── xcode-theme Light.icls
-│   ├── xcode-theme Dark.icls
+│   ├── xcode-light.icls
+│   ├── xcode-dark.icls
 │   └── README.md
 ├── jetbrains-plugin/
 │   ├── META-INF/plugin.xml
@@ -175,9 +175,9 @@ JetBrains 插件不是重新画一套 UI，而是复用内置 Islands 主题：
 
 - `themes/xcode-theme-islands-light.theme.json` / `-dark` 通过 `parentTheme`
   引用 JetBrains IDE 2026.3 内置的 Islands 主题，只覆盖 `name` 和 `editorScheme`；
-- `editorScheme` 指向插件内置的 `xcode-theme Light` / `xcode-theme Dark`；
+- `editorScheme` 指向插件内置的 `xcode-light` / `xcode-dark`；
 - 因此在 IDE 的 **Appearance → Theme** 里选择
-  `Islands Light (xcode-theme)` 时，Islands 窗口样式保留，编辑器自动变成
+  `xcode-light` / `xcode-dark` 时，Islands 窗口样式保留，编辑器自动变成
   Xcode 配色。
 
 插件优先级：选择 UI 主题自动切换编辑器方案；如果手动改回别的配色，

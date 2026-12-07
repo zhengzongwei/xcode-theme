@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<scheme name="xcode-theme Dark" version="142" parent_scheme="Darcula">
+<scheme name="xcode-dark" version="142" parent_scheme="Darcula">
   <colors>
     <option name="ADDED_LINES_COLOR" value="30D158" />
     <option name="ANNOTATIONS_COLOR" value="DDDDDE" />
