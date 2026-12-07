@@ -650,6 +650,14 @@ content,
 #typora-sidebar .file-node-content {
     color: var(--text-color);
     border-radius: 4px;
+    border-bottom: 0;
+}
+
+#typora-sidebar .file-list-item.select,
+#typora-sidebar .file-list-item.active {
+    outline: none !important;
+    border-bottom: 0 !important;
+    border-left: 0;
 }
 
 #typora-sidebar .file-list-item:hover,
@@ -666,9 +674,6 @@ content,
     color: var(--active-file-text-color);
 }
 
-#typora-sidebar .file-list-item.active {
-    border-left: 2px solid var(--active-file-border-color);
-}
 
 #typora-sidebar .file-list-item-parent-loc,
 #typora-sidebar .file-list-item-summary,
