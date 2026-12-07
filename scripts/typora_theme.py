@@ -976,7 +976,7 @@ def build_css(mode: str, palette: dict, vscode_ui: dict) -> str:
         "inline_bg": "#F2F2F2" if is_light else "#2A2A30",
         "table_head": "#F7F7F7" if is_light else "#2A2A30",
         "table_alt": "#FAFAFA" if is_light else "#232327",
-        "table_border": "#C7C7CC" if is_light else "#3A3A3C",
+        "table_border": "#D0D0D5" if is_light else "#3A3A3C",
         "blockquote_bg": "#F8F8FB" if is_light else "#232326",
         "muted": roles["comment"],
         "link": roles["url"],
