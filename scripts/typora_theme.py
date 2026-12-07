@@ -264,8 +264,8 @@ content,
     border: 0;
     border-radius: 0;
     padding: 12px 16px;
-    font-size: 0.9em;
-    line-height: 1.58;
+    font-size: 0.86em;
+    line-height: 1.55;
     color: var(--text-color);
     overflow-x: auto;
 }
@@ -365,15 +365,12 @@ content,
 
 .cm-s-inner .cm-def,
 .cm-s-inner .cm-property,
-.cm-s-typora-default .cm-property {
-    color: var(--xcode-function);
-}
-
 .cm-s-inner .cm-variable,
 .cm-s-inner .cm-variable-2,
+.cm-s-typora-default .cm-property,
 .cm-s-typora-default .cm-variable,
 .cm-s-typora-default .cm-variable-2 {
-    color: var(--xcode-variable);
+    color: var(--text-color);
 }
 
 .cm-s-inner .cm-variable-3,
@@ -473,7 +470,7 @@ content,
 .token.method,
 .hljs-function,
 .hljs-title.function_ {
-    color: var(--xcode-function);
+    color: var(--text-color);
 }
 
 .token.class-name,
@@ -496,7 +493,7 @@ content,
 .token.property,
 .hljs-variable,
 .hljs-params {
-    color: var(--xcode-variable);
+    color: var(--text-color);
 }
 
 .token.attr-name,
@@ -543,6 +540,26 @@ content,
 
 .token.italic {
     font-style: italic;
+}
+
+/* INI/conf files are essentially plain text in Xcode: keep keys/values
+   neutral and only tint comments. */
+#write .md-fences[lang="ini"] .cm-keyword,
+#write .md-fences[lang="ini"] .cm-atom,
+#write .md-fences[lang="ini"] .cm-variable,
+#write .md-fences[lang="ini"] .cm-variable-2,
+#write .md-fences[lang="ini"] .cm-property,
+#write .md-fences[lang="ini"] .cm-def,
+#write .md-fences[lang="ini"] .cm-string,
+#write .md-fences[lang="ini"] .cm-string-2,
+#write .md-fences[lang="ini"] .cm-link,
+#write .md-fences[lang="ini"] .cm-number,
+#write .md-fences[lang="ini"] .token.keyword,
+#write .md-fences[lang="ini"] .token.string,
+#write .md-fences[lang="ini"] .token.number,
+#write .md-fences[lang="ini"] .token.variable,
+#write .md-fences[lang="ini"] .token.property {
+    color: var(--text-color);
 }
 
 /* Source mode */
@@ -849,14 +866,14 @@ def build_css(mode: str, palette: dict, vscode_ui: dict) -> str:
         "primary": ui.get("button.background", ui.get("focusBorder", "#0069CC")),
         "border": "#E5E5E5" if is_light else "#2A2B2C",
         "border_strong": "#D9D9DE" if is_light else "#3A3A3C",
-        "code_bg": "#F9F9F9" if is_light else "#1F1F24",
+        "code_bg": "#F5F5F5" if is_light else "#1F1F24",
         "inline_bg": "#F2F2F2" if is_light else "#2A2A30",
         "table_head": "#F7F7F7" if is_light else "#232327",
         "table_alt": "#FAFAFA" if is_light else "#232327",
         "blockquote_bg": "#F8F8FB" if is_light else "#232326",
         "muted": roles["comment"],
         "link": roles["url"],
-        "inline_code": roles["plain"],
+        "inline_code": roles["markupCode"] if is_light else roles["keyword"],
         "current_line": editor["currentLine"],
         "line_number": "#97979C" if is_light else "#6C7986",
         "mark_bg": "#FFD60A66" if is_light else "#FFD60A40",

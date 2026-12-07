@@ -43,10 +43,11 @@ Typora 主题：**一份 CSS，亮/暗自动切换**。
 
 - 内容接近全宽，紧凑排版；
 - 标题无下划线，块引用使用细左侧竖线；
-- 行内代码为浅灰底、正文色，不再用高饱和紫色；
+- 行内代码为浅灰底、Xcode markup 紫；
 - 侧边栏选中文件只用背景色，不显示 outline/下划线；
 - 代码块为 Xcode 编辑器的扁平浅灰底，带语言标签；
-- 代码 token 同时覆盖 Typora 的 CodeMirror、Prism 和 highlight.js 类名。
+- 代码 token 同时覆盖 Typora 的 CodeMirror、Prism 和 highlight.js 类名；
+- INI/conf 保持接近 Xcode 的克制配色，变量/属性不再整段着色。
 
 ## 覆盖范围
 
