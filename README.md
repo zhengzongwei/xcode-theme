@@ -58,6 +58,9 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 更详细的安装说明见 [vscode/README.md](vscode/README.md)、
 [jetbrains/README.md](jetbrains/README.md) 和 [typora/README.md](typora/README.md)。
 
+要把 VS Code 扩展和 JetBrains 插件发布到各自商店，见
+[PUBLISHING.md](PUBLISHING.md)。
+
 ## 配色
 
 | 元素 | Light | Dark |
@@ -103,6 +106,7 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── build_jetbrains_plugin.py # 打包 JetBrains Islands 插件
 │   ├── build_typora.py          # 生成 Typora CSS 主题
 │   ├── typora_theme.py          # Typora CSS 模板
+│   ├── build_all.py             # 一键构建全部平台
 │   ├── make_preview.py          # 生成预览图
 │   ├── make_icon.py             # 生成扩展图标
 │   └── validate.py              # 校验颜色 / JSON / XML / VSIX
@@ -213,7 +217,10 @@ python3 scripts/validate.py
 ## 重新生成
 
 ```bash
-# 1. 从本机 Xcode 重新提取代码配色（Xcode 升级后可用）
+# 一键构建全部产物（推荐）
+python3 scripts/build_all.py
+
+# 或者从本机 Xcode 重新提取后再构建
 python3 scripts/extract_palette.py
 
 # 1b. 从本机 VS Code 重新提取 2026 UI 配色（VS Code 升级后可用）
