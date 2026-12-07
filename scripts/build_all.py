@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +27,7 @@ STEPS = (
 
 def main() -> int:
     for label, script in STEPS:
-        print(f"\n==> {label} ({script})")
+        print(f"\n==> [{datetime.now():%H:%M:%S}] {label} ({script})")
         subprocess.run(
             [sys.executable, str(SCRIPTS / script)],
             cwd=ROOT,
