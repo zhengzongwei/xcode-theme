@@ -103,18 +103,18 @@ content,
 }
 
 #write {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 48px 64px 96px;
+    max-width: none;
+    margin: 0;
+    padding: 24px 28px 64px;
     background: var(--bg-color);
     color: var(--text-color);
-    line-height: 1.75;
+    line-height: 1.62;
     word-break: break-word;
 }
 
 @media (max-width: 900px) {
     #write {
-        padding: 32px 28px 64px;
+        padding: 20px 20px 48px;
     }
 }
 
@@ -131,8 +131,8 @@ content,
 #write pre,
 #write .md-fences,
 #write .md-math-block {
-    margin-top: 0.9em;
-    margin-bottom: 0.9em;
+    margin-top: 0.65em;
+    margin-bottom: 0.65em;
 }
 
 #write h1,
@@ -144,29 +144,29 @@ content,
     color: var(--text-color);
     font-weight: 600;
     line-height: 1.3;
-    margin-top: 1.5em;
-    margin-bottom: 0.55em;
+    margin-top: 1.15em;
+    margin-bottom: 0.4em;
     page-break-after: avoid;
 }
 
 #write h1 {
-    font-size: 2em;
-    padding-bottom: 0.3em;
-    border-bottom: 1px solid var(--xcode-border);
+    font-size: 1.9em;
+    padding-bottom: 0;
+    border-bottom: 0;
 }
 
 #write h2 {
-    font-size: 1.55em;
-    padding-bottom: 0.25em;
-    border-bottom: 1px solid var(--xcode-border);
+    font-size: 1.45em;
+    padding-bottom: 0;
+    border-bottom: 0;
 }
 
 #write h3 {
-    font-size: 1.3em;
+    font-size: 1.2em;
 }
 
 #write h4 {
-    font-size: 1.12em;
+    font-size: 1.05em;
 }
 
 #write h5 {
@@ -206,12 +206,12 @@ content,
 }
 
 #write blockquote {
-    margin: 1.2em 0;
-    padding: 0.65em 1em;
+    margin: 0.9em 0;
+    padding: 0 0 0 14px;
     border-left: 3px solid var(--xcode-border-strong);
-    border-radius: 0 6px 6px 0;
-    background: var(--xcode-blockquote-bg);
-    color: var(--xcode-muted);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-color);
 }
 
 #write blockquote p {
@@ -238,12 +238,12 @@ content,
 #write code,
 #write tt {
     font-family: var(--monospace);
-    font-size: 0.88em;
+    font-size: 0.9em;
     color: var(--xcode-inline-code);
     background: var(--xcode-inline-bg);
-    border: 1px solid var(--xcode-border);
-    border-radius: 4px;
-    padding: 1px 5px;
+    border: 0;
+    border-radius: 3px;
+    padding: 1px 4px;
 }
 
 #write .md-fences code,
@@ -261,18 +261,36 @@ content,
 #write .md-fences {
     font-family: var(--monospace);
     background: var(--xcode-code-bg);
-    border: 1px solid var(--xcode-border);
-    border-radius: 8px;
-    padding: 14px 18px;
-    font-size: 0.88em;
-    line-height: 1.6;
+    border: 0;
+    border-radius: 0;
+    padding: 12px 16px;
+    font-size: 0.9em;
+    line-height: 1.58;
     color: var(--text-color);
     overflow-x: auto;
 }
 
 #write .md-fences {
-    margin: 1.2em 0;
-    padding: 14px 18px 14px 18px;
+    position: relative;
+    margin: 0.9em 0;
+    padding: 12px 16px;
+}
+
+#write .md-fences[lang] {
+    padding-top: 30px;
+}
+
+#write .md-fences[lang]:before {
+    content: attr(lang);
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    font-family: var(--monospace);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--xcode-line-number);
+    text-transform: none;
+    pointer-events: none;
 }
 
 #write .md-fences .CodeMirror {
@@ -311,7 +329,12 @@ content,
 
 #write .CodeMirror-activeline-background,
 #write .CodeMirror-activeline .CodeMirror-linebackground {
-    background: var(--xcode-current-line);
+    background: transparent;
+}
+
+#write .md-fences .CodeMirror-activeline-background,
+#write .md-fences .CodeMirror-activeline .CodeMirror-linebackground {
+    background: transparent;
 }
 
 /* Code token colors (code fences) */
@@ -408,6 +431,120 @@ content,
     font-weight: 600;
 }
 
+/* Prism / highlight.js fallback for rendered code blocks */
+.token.keyword,
+.token.control,
+.token.important,
+.token.atrule,
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-doctag {
+    color: var(--xcode-keyword);
+}
+
+.token.string,
+.token.char,
+.token.regex,
+.token.attr-value,
+.hljs-string,
+.hljs-regexp {
+    color: var(--xcode-string);
+}
+
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol,
+.hljs-number {
+    color: var(--xcode-number);
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata,
+.hljs-comment,
+.hljs-quote {
+    color: var(--xcode-comment);
+}
+
+.token.function,
+.token.method,
+.hljs-function,
+.hljs-title.function_ {
+    color: var(--xcode-function);
+}
+
+.token.class-name,
+.token.type,
+.token.selector,
+.token.namespace,
+.hljs-class .hljs-title,
+.hljs-type {
+    color: var(--xcode-type);
+}
+
+.token.builtin,
+.hljs-built_in,
+.hljs-builtin-name {
+    color: var(--xcode-type-system);
+}
+
+.token.variable,
+.token.parameter,
+.token.property,
+.hljs-variable,
+.hljs-params {
+    color: var(--xcode-variable);
+}
+
+.token.attr-name,
+.token.decorator,
+.hljs-attr,
+.hljs-attribute {
+    color: var(--xcode-attribute);
+}
+
+.token.tag,
+.hljs-tag {
+    color: var(--xcode-keyword);
+}
+
+.token.meta,
+.hljs-meta {
+    color: var(--xcode-preprocessor);
+}
+
+.token.operator,
+.token.punctuation,
+.token.bracket {
+    color: var(--text-color);
+}
+
+.token.url,
+.hljs-link {
+    color: var(--xcode-link);
+}
+
+.token.deleted,
+.hljs-deletion {
+    color: var(--xcode-error);
+}
+
+.token.inserted,
+.hljs-addition {
+    color: var(--xcode-success);
+}
+
+.token.bold {
+    font-weight: 600;
+}
+
+.token.italic {
+    font-style: italic;
+}
+
 /* Source mode */
 #typora-source,
 #typora-source .CodeMirror,
@@ -449,7 +586,7 @@ content,
 #write table th,
 #write table td {
     border: 1px solid var(--xcode-border-strong);
-    padding: 7px 12px;
+    padding: 6px 10px;
     text-align: left;
 }
 
@@ -693,16 +830,16 @@ def build_css(mode: str, palette: dict, vscode_ui: dict) -> str:
         "active_fg": ui.get("list.activeSelectionForeground", "#202020"),
         "hover_bg": ui.get("list.hoverBackground", "#00000014"),
         "primary": ui.get("button.background", ui.get("focusBorder", "#0069CC")),
-        "border": border,
-        "border_strong": ui.get("editorWidget.border", border),
-        "code_bg": "#F4F4F7" if is_light else "#232327",
-        "inline_bg": "#F0F0F3" if is_light else "#2C2C31",
-        "table_head": "#F4F4F7" if is_light else "#232327",
-        "table_alt": "#FAFAFD" if is_light else "#232327",
+        "border": "#E5E5E5" if is_light else "#2A2B2C",
+        "border_strong": "#D9D9DE" if is_light else "#3A3A3C",
+        "code_bg": "#F9F9F9" if is_light else "#1F1F24",
+        "inline_bg": "#F2F2F2" if is_light else "#2A2A30",
+        "table_head": "#F7F7F7" if is_light else "#232327",
+        "table_alt": "#FAFAFA" if is_light else "#232327",
         "blockquote_bg": "#F8F8FB" if is_light else "#232326",
         "muted": roles["comment"],
         "link": roles["url"],
-        "inline_code": roles["markupCode"] if is_light else roles["keyword"],
+        "inline_code": roles["plain"],
         "current_line": editor["currentLine"],
         "line_number": "#97979C" if is_light else "#6C7986",
         "mark_bg": "#FFD60A66" if is_light else "#FFD60A40",
