@@ -17,20 +17,20 @@ from vscode_theme import build_theme  # noqa: E402
 PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
 VSCODE_UI_PATH = ROOT / "palette" / "vscode-2026-ui.json"
 VSCODE_DIR = ROOT / "vscode" / "themes"
-PYCHARM_DIR = ROOT / "pycharm"
+JETBRAINS_DIR = ROOT / "jetbrains"
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--palette", type=Path, default=PALETTE_PATH)
-    parser.add_argument("--only", choices=("vscode", "pycharm"), default=None)
+    parser.add_argument("--only", choices=("vscode", "jetbrains"), default=None)
     args = parser.parse_args(argv)
 
     palette = json.loads(args.palette.read_text())
     vscode_ui = json.loads(VSCODE_UI_PATH.read_text())
     version = palette.get("meta", {}).get("xcodeVersion", "27.2")
     VSCODE_DIR.mkdir(parents=True, exist_ok=True)
-    PYCHARM_DIR.mkdir(parents=True, exist_ok=True)
+    JETBRAINS_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.only in (None, "vscode"):
         for mode in ("light", "dark"):
@@ -39,10 +39,10 @@ def main(argv: list[str] | None = None) -> int:
             path.write_text(json.dumps(theme, indent=2, ensure_ascii=False) + "\n")
             print(f"Wrote {path.relative_to(ROOT)}")
 
-    if args.only in (None, "pycharm"):
+    if args.only in (None, "jetbrains"):
         for mode, label in (("light", "Light"), ("dark", "Dark")):
             scheme = build_scheme(mode, palette)
-            path = PYCHARM_DIR / f"xcode-theme {label}.icls"
+            path = JETBRAINS_DIR / f"xcode-theme {label}.icls"
             path.write_text(scheme)
             print(f"Wrote {path.relative_to(ROOT)}")
 

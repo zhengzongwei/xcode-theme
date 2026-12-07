@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the PyCharm plugin: Islands UI themes + Xcode editor schemes.
+"""Build the JetBrains IDE plugin: Islands UI themes + Xcode editor schemes.
 
 The plugin is a plain JetBrains plugin ZIP (no Gradle needed):
 
-    xcode-theme-pycharm-plugin-1.0.0.zip
-    └── lib/xcode-theme-pycharm.jar
+    xcode-theme-jetbrains-plugin-1.0.2.zip
+    └── xcode-theme/lib/xcode-theme-jetbrains.jar
         ├── META-INF/plugin.xml
         ├── colorSchemes/xcode-theme-light.xml
         ├── colorSchemes/xcode-theme-dark.xml
@@ -13,7 +13,7 @@ The plugin is a plain JetBrains plugin ZIP (no Gradle needed):
 
 The UI themes are tiny: they inherit the built-in Islands themes through
 ``parentTheme`` and only override the editor scheme.  This keeps the native
-Islands chrome and follows PyCharm's own Islands updates.
+Islands chrome and follows the IDE's own Islands updates.
 """
 
 from __future__ import annotations
@@ -23,10 +23,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PYCHARM_DIR = ROOT / "pycharm"
-PLUGIN_DIR = ROOT / "pycharm-plugin"
+JETBRAINS_DIR = ROOT / "jetbrains"
+PLUGIN_DIR = ROOT / "jetbrains-plugin"
 DIST_DIR = ROOT / "dist"
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 THEMES = (
     {
@@ -61,7 +61,7 @@ def main() -> int:
 
     # Copy the editor schemes under the names referenced by bundledColorScheme.
     for mode in ("Light", "Dark"):
-        source = PYCHARM_DIR / f"xcode-theme {mode}.icls"
+        source = JETBRAINS_DIR / f"xcode-theme {mode}.icls"
         target = schemes_dir / f"xcode-theme-{mode.lower()}.xml"
         target.write_bytes(source.read_bytes())
 
@@ -70,7 +70,7 @@ def main() -> int:
         target = themes_dir / f"xcode-theme-islands-{mode}.theme.json"
         target.write_text(json.dumps(theme, indent=2) + "\n")
 
-    jar_buffer = Path("/tmp/xcode-theme-pycharm.jar")
+    jar_buffer = Path("/tmp/xcode-theme-jetbrains.jar")
     with zipfile.ZipFile(jar_buffer, "w", zipfile.ZIP_DEFLATED) as jar:
         write_zip_entry(jar, "META-INF/plugin.xml", (PLUGIN_DIR / "META-INF/plugin.xml").read_bytes())
         for icon in ("pluginIcon.svg", "pluginIcon_dark.svg"):
@@ -88,19 +88,19 @@ def main() -> int:
             )
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    out = DIST_DIR / f"xcode-theme-pycharm-plugin-{VERSION}.zip"
+    out = DIST_DIR / f"xcode-theme-jetbrains-plugin-{VERSION}.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
         # JetBrains expects a plugin directory at the archive root.
         write_zip_entry(
             zf,
-            "xcode-theme/lib/xcode-theme-pycharm.jar",
+            "xcode-theme/lib/xcode-theme-jetbrains.jar",
             jar_buffer.read_bytes(),
         )
         write_zip_entry(zf, "xcode-theme/LICENSE", (ROOT / "LICENSE").read_bytes())
 
     # Also ship the bare plugin JAR: "Install Plugin from Disk" accepts both
     # ZIP and JAR, and the JAR is a useful fallback for older installers.
-    jar_out = DIST_DIR / f"xcode-theme-pycharm-plugin-{VERSION}.jar"
+    jar_out = DIST_DIR / f"xcode-theme-jetbrains-plugin-{VERSION}.jar"
     jar_out.write_bytes(jar_buffer.read_bytes())
 
     jar_buffer.unlink(missing_ok=True)

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
 VSCODE_DIR = ROOT / "vscode"
 VSCODE_UI_PATH = ROOT / "palette" / "vscode-2026-ui.json"
-PYCHARM_DIR = ROOT / "pycharm"
+JETBRAINS_DIR = ROOT / "jetbrains"
 DIST_DIR = ROOT / "dist"
 
 HEX_COLOR = re.compile(r"^#?(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
@@ -285,7 +285,7 @@ def validate_icls(palette: dict) -> tuple[int, int]:
     attribute_count = 0
     names: set[str] = set()
     for mode, label, parent in (("light", "Light", "Default"), ("dark", "Dark", "Darcula")):
-        path = PYCHARM_DIR / f"xcode-theme {label}.icls"
+        path = JETBRAINS_DIR / f"xcode-theme {label}.icls"
         check(path.is_file(), f"missing JetBrains scheme {path.name}")
         if not path.is_file():
             continue
@@ -446,8 +446,8 @@ def validate_vsix() -> str | None:
     return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
 
 
-def validate_pycharm_zip() -> str | None:
-    candidates = sorted(DIST_DIR.glob("*-pycharm.zip"))
+def validate_jetbrains_icls() -> str | None:
+    candidates = sorted(DIST_DIR.glob("xcode-theme-icls.zip"))
     if not candidates:
         return None
     path = candidates[-1]
@@ -460,10 +460,10 @@ def validate_pycharm_zip() -> str | None:
     return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
 
 
-def validate_pycharm_plugin() -> str | None:
-    candidates = sorted(DIST_DIR.glob("xcode-theme-pycharm-plugin-*.zip"))
+def validate_jetbrains_plugin() -> str | None:
+    candidates = sorted(DIST_DIR.glob("xcode-theme-jetbrains-plugin-*.zip"))
     if not candidates:
-        check(False, "missing PyCharm plugin ZIP")
+        check(False, "missing JetBrains plugin ZIP")
         return None
     path = candidates[-1]
     jar_path = path.with_suffix(".jar")
@@ -473,9 +473,9 @@ def validate_pycharm_plugin() -> str | None:
             check("META-INF/plugin.xml" in jar.namelist(), f"{jar_path.name}: missing plugin descriptor")
     with zipfile.ZipFile(path) as zf:
         names = set(zf.namelist())
-        check("xcode-theme/lib/xcode-theme-pycharm.jar" in names, f"{path.name}: missing plugin JAR")
+        check("xcode-theme/lib/xcode-theme-jetbrains.jar" in names, f"{path.name}: missing plugin JAR")
         check("xcode-theme/LICENSE" in names, f"{path.name}: missing LICENSE")
-        jar_bytes = zf.read("xcode-theme/lib/xcode-theme-pycharm.jar")
+        jar_bytes = zf.read("xcode-theme/lib/xcode-theme-jetbrains.jar")
 
     with zipfile.ZipFile(io.BytesIO(jar_bytes)) as jar:
         entries = set(jar.namelist())
@@ -493,7 +493,7 @@ def validate_pycharm_plugin() -> str | None:
         check(descriptor.tag == "idea-plugin", f"{path.name}: invalid plugin descriptor")
         check(descriptor.findtext("id") == "com.zhengzongwei.xcode-theme", f"{path.name}: invalid plugin id")
         check(descriptor.findtext("name") == "xcode-theme", f"{path.name}: invalid plugin name")
-        check(descriptor.findtext("version") == "1.0.1", f"{path.name}: invalid plugin version")
+        check(descriptor.findtext("version") == "1.0.2", f"{path.name}: invalid plugin version")
         idea_version = descriptor.find("idea-version")
         check(idea_version is not None and idea_version.get("since-build") == "263", f"{path.name}: invalid idea-version")
 
@@ -542,8 +542,8 @@ def main() -> int:
     package_themes = validate_package()
     scheme_count, attribute_count = validate_icls(palette)
     vsix = validate_vsix()
-    pycharm_zip = validate_pycharm_zip()
-    pycharm_plugin = validate_pycharm_plugin()
+    jetbrains_icls = validate_jetbrains_icls()
+    jetbrains_plugin = validate_jetbrains_plugin()
 
     if errors:
         print(f"FAILED with {len(errors)} error(s):")
@@ -556,13 +556,13 @@ def main() -> int:
         f"VS Code : {theme_count} themes, {rule_count} token rules, {package_themes} contributed; "
         f"UI from VS Code {vscode_ui['meta']['vscodeVersion']}"
     )
-    print(f"PyCharm : {scheme_count} schemes, {attribute_count} attributes")
+    print(f"JetBrains: {scheme_count} schemes, {attribute_count} attributes")
     if vsix:
         print(f"VSIX    : {vsix}")
-    if pycharm_zip:
-        print(f"PyCharm : {pycharm_zip}")
-    if pycharm_plugin:
-        print(f"PyCharm : {pycharm_plugin}")
+    if jetbrains_icls:
+        print(f"JetBrains: {jetbrains_icls}")
+    if jetbrains_plugin:
+        print(f"JetBrains: {jetbrains_plugin}")
     print("OK")
     return 0
 

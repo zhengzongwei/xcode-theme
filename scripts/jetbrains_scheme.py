@@ -1,4 +1,4 @@
-"""Generate JetBrains (PyCharm / IntelliJ IDEA) ``.icls`` colour schemes."""
+"""Generate JetBrains IDE ``.icls`` colour schemes."""
 
 from __future__ import annotations
 

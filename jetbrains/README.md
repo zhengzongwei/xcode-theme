@@ -1,6 +1,10 @@
-# xcode-theme for PyCharm / JetBrains
+# xcode-theme for JetBrains IDEs
 
-PyCharm 插件：**Islands 窗口 UI + Xcode 27.2 编辑器配色**。
+适用于 **PyCharm / IntelliJ IDEA / GoLand / WebStorm / CLion / RustRover**
+等 2026.3 版本 JetBrains IDE 的插件与配色方案：
+
+- **Islands 窗口 UI + Xcode 27.2 编辑器配色**
+- 同一个插件在 PyCharm、IDEA、GoLand 等 IDE 中通用，不绑定某一个产品
 
 ![xcode-theme Light](../preview/light.png)
 
@@ -8,44 +12,46 @@ PyCharm 插件：**Islands 窗口 UI + Xcode 27.2 编辑器配色**。
 
 | 项目 | 值 |
 | --- | --- |
-| 插件包 | `../dist/xcode-theme-pycharm-plugin-1.0.1.zip` |
-| 要求 | PyCharm 2026.3（build 263，Islands UI） |
+| 插件包 | `../dist/xcode-theme-jetbrains-plugin-1.0.2.zip` |
+| 备用 JAR | `../dist/xcode-theme-jetbrains-plugin-1.0.2.jar` |
+| 要求 | JetBrains IDE 2026.3（build 263，Islands UI） |
 | UI 主题 | `Islands Light (xcode-theme)` / `Islands Dark (xcode-theme)` |
 | 编辑器方案 | `xcode-theme Light` / `xcode-theme Dark` |
 
-插件复用 PyCharm 自带的 **Islands** 主题，只把 `editorScheme` 指向 Xcode
-配色。因此选择 Islands 主题时，窗口、侧边栏、工具栏保持 Islands 原样，
-编辑器自动变成 Xcode 的亮/暗代码配色。
+插件复用 IDE 自带的 **Islands** 主题，只把 `editorScheme` 指向 Xcode 配色。
+选择 Islands 主题时，窗口、侧边栏、工具栏保持 Islands 原样，编辑器自动变成
+Xcode 的亮/暗代码配色。
 
 ### 安装
 
-1. 下载 `../dist/xcode-theme-pycharm-plugin-1.0.1.zip`。
+1. 下载 `../dist/xcode-theme-jetbrains-plugin-1.0.2.zip`。
 2. 打开 **Settings / Preferences** → **Plugins**。
 3. 点击右上角齿轮 → **Install Plugin from Disk...**，选择该 ZIP。
-4. 如果 IDE 提示“无法加载插件描述符”，改用同目录的
-   `../dist/xcode-theme-pycharm-plugin-1.0.1.jar` 安装。
-5. 重启 PyCharm。
-5. 打开 **Settings → Appearance & Behavior → Appearance**，在 **Theme**
-   中选择：
+4. 如果提示“无法加载插件描述符”，改用同目录的
+   `../dist/xcode-theme-jetbrains-plugin-1.0.2.jar`。
+5. 重启 IDE。
+6. 打开 **Settings → Appearance & Behavior → Appearance**，在 **Theme** 中
+   选择：
    - `Islands Light (xcode-theme)`
    - `Islands Dark (xcode-theme)`
 
 选择主题后，**Editor → Color Scheme** 会自动切换到对应的
 `xcode-theme Light/Dark`。如果之前手动改过配色，重新选择一次主题即可。
 
-### 说明
+### 兼容说明
 
-- 插件依赖 PyCharm 2026.3 的内置 Islands 主题；更老的版本不会显示这两个
-  UI 主题。
-- 插件通过 `parentTheme` 引用 PyCharm 内置的 Islands 主题，不复制 JetBrains
-  的主题资源，只覆盖显示名称与 `editorScheme`。
-- 插件不会覆盖你已有的编辑器配色；它只是新增两个 UI 主题和两个配色方案。
+- 插件只依赖 `com.intellij.modules.lang` 和平台自带的 Islands 主题，
+  因此 PyCharm、IntelliJ IDEA、GoLand、WebStorm 等 2026.3 IDE 都可以安装。
+- 编辑器方案里的 `PY.*` 属性只会被 Python 插件使用；在 GoLand/IDEA 中
+  会忽略它们，通用 `DEFAULT_*` 属性仍然生效。
+- 更老的 IDE 版本不会显示 Islands 主题，也不会满足插件的
+  `since-build="263"` 要求。
 - 卸载：Settings → Plugins → 卸载 `xcode-theme`，重启。
 
 ## 独立配色方案（备用）
 
-如果不想装插件，也可以只导入编辑器配色。适合 PyCharm、IntelliJ IDEA、
-CLion、GoLand 等支持 `.icls` 的 JetBrains IDE：
+如果不想装插件，也可以只导入编辑器配色，适合所有支持 `.icls` 的
+JetBrains IDE：
 
 | 方案 | 文件 | 父方案 |
 | --- | --- | --- |
@@ -58,10 +64,10 @@ CLion、GoLand 等支持 `.icls` 的 JetBrains IDE：
 2. 齿轮 → **Import Scheme...**，选择 `.icls`。
 3. 在 **Scheme** 下拉框选择 `xcode-theme Light` 或 `xcode-theme Dark`。
 
-也可以解压 `../dist/xcode-theme-pycharm.zip`，里面的 `INSTALL.txt` 包含同样步骤。
+也可以解压 `../dist/xcode-theme-icls.zip`，里面的 `INSTALL.txt` 包含同样步骤。
 
 > 独立 `.icls` 只改编辑器配色，不改变窗口皮肤，也不会随系统亮暗自动切换；
-> 需要配合 Islands/其它 UI 主题时，请用上面的插件。
+> 需要配合 Islands 等 UI 主题时，请用上面的插件。
 
 ## 覆盖范围
 
@@ -75,7 +81,7 @@ CLion、GoLand 等支持 `.icls` 的 JetBrains IDE：
 
 ## 推荐字体
 
-PyCharm 不会从插件或 `.icls` 中设置字体。建议：
+IDE 不会从插件或 `.icls` 中设置字体。建议：
 
 - **Editor → Font**：`SF Mono` 或 `Menlo`，13 px
 - **Line spacing**：`1.1`
@@ -83,7 +89,7 @@ PyCharm 不会从插件或 `.icls` 中设置字体。建议：
 ## 与 VS Code 版本一致
 
 VS Code 侧工作台使用其内置的 2026 Light/Dark 配色，代码区域使用 Xcode；
-PyCharm 插件则使用 Islands UI + 同一套 Xcode 代码配色。两个平台的语法颜色
+JetBrains 插件则使用 Islands UI + 同一套 Xcode 代码配色。两个平台的语法颜色
 来自同一份 `palette/xcode-27.2.json`：
 
 | 元素 | Light | Dark |
@@ -100,5 +106,4 @@ PyCharm 插件则使用 Islands UI + 同一套 Xcode 代码配色。两个平台
 
 ## License
 
-MIT。Xcode、Apple 是 Apple Inc. 的商标；Islands 主题由 JetBrains 提供
-（Apache-2.0）；本项目与 Apple、JetBrains 均无关联。
+MIT。Xcode、Apple 是 Apple Inc. 的商标；本项目与 Apple、JetBrains 均无关联。

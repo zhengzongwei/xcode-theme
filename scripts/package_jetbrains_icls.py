@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the JetBrains color schemes into a small ZIP for sharing."""
+"""Package the JetBrains editor color schemes into a small ZIP."""
 
 from __future__ import annotations
 
@@ -7,10 +7,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PYCHARM_DIR = ROOT / "pycharm"
+JETBRAINS_DIR = ROOT / "jetbrains"
 DIST_DIR = ROOT / "dist"
 
-INSTALL = """xcode-theme for PyCharm / JetBrains IDEs
+INSTALL = """xcode-theme for JetBrains IDEs
 ==========================================
 
 Files
@@ -18,8 +18,8 @@ Files
 xcode-theme Light.icls  (parent: Default)
 xcode-theme Dark.icls   (parent: Darcula)
 
-Install
--------
+Install (editor color scheme only)
+-------------------------------------
 1. Open Settings / Preferences (macOS: Cmd+,).
 2. Go to Editor -> Color Scheme.
 3. Click the gear icon next to the Scheme dropdown and choose "Import Scheme...".
@@ -38,11 +38,11 @@ Unofficial project, not affiliated with Apple. MIT licensed.
 
 def main() -> int:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    out = DIST_DIR / "xcode-theme-pycharm.zip"
+    out = DIST_DIR / "xcode-theme-icls.zip"
 
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.write(PYCHARM_DIR / "xcode-theme Light.icls", "xcode-theme Light.icls")
-        zf.write(PYCHARM_DIR / "xcode-theme Dark.icls", "xcode-theme Dark.icls")
+        zf.write(JETBRAINS_DIR / "xcode-theme Light.icls", "xcode-theme Light.icls")
+        zf.write(JETBRAINS_DIR / "xcode-theme Dark.icls", "xcode-theme Dark.icls")
         zf.writestr("INSTALL.txt", INSTALL)
         zf.write(ROOT / "LICENSE", "LICENSE")
     print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.1f} KiB)")

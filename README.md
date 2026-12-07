@@ -1,7 +1,7 @@
 # xcode-theme
 
 `xcode-theme` 是一套基于 **Xcode 27.2** 默认代码配色的编辑器主题，同时支持 **VS Code** 与
-**PyCharm / JetBrains IDE**，包含亮色与暗色两个版本。
+**JetBrains IDEs（PyCharm / IntelliJ IDEA / GoLand / WebStorm 等）**，包含亮色与暗色两个版本。
 
 **代码配色**直接用脚本从 Xcode 自带的
 `Default (Light).xccolortheme` / `Default (Dark).xccolortheme` 解析，
@@ -22,7 +22,7 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 - **亮 / 暗双主题**，分别对应 Xcode 的 `Default (Light)` 与 `Default (Dark)`。
 - **两个平台**：
   - VS Code 扩展，可直接安装 `.vsix`；
-  - PyCharm 插件，提供 **Islands Light/Dark + Xcode 配色** 的 UI 主题；
+  - JetBrains 插件，提供 **Islands Light/Dark + Xcode 配色** 的 UI 主题；
   - 另附独立 `.icls`，通过 *Import Scheme* 导入。
 - **VS Code 原生 UI + Xcode 代码色**：工作台使用 VS Code 2026 亮/暗主题的
   UI 颜色；编辑器背景、选区、当前行、行号和语法颜色使用 Xcode。
@@ -36,24 +36,24 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 
 | 平台 | 文件 | 安装方式 |
 | --- | --- | --- |
-| VS Code | `dist/xcode-theme-1.4.1.vsix` | 扩展面板 → `...` → *Install from VSIX* |
-| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.4.1.vsix` |
-| PyCharm 插件（推荐） | `dist/xcode-theme-pycharm-plugin-1.0.1.zip` | Settings → Plugins → 齿轮 → Install Plugin from Disk |
-| PyCharm 插件（备用） | `dist/xcode-theme-pycharm-plugin-1.0.1.jar` | 同一入口直接选择 JAR |
-| PyCharm .icls（备用） | `dist/xcode-theme-pycharm.zip` | 解压后按下方说明导入 |
-| PyCharm | `pycharm/xcode-theme Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
-| PyCharm | `pycharm/xcode-theme Dark.icls` | 同上 |
+| VS Code | `dist/xcode-theme-1.4.2.vsix` | 扩展面板 → `...` → *Install from VSIX* |
+| VS Code（命令行） | 同上 | `code --install-extension dist/xcode-theme-1.4.2.vsix` |
+| JetBrains 插件（推荐） | `dist/xcode-theme-jetbrains-plugin-1.0.2.zip` | Settings → Plugins → 齿轮 → Install Plugin from Disk |
+| JetBrains 插件（备用） | `dist/xcode-theme-jetbrains-plugin-1.0.2.jar` | 同一入口直接选择 JAR |
+| JetBrains .icls（备用） | `dist/xcode-theme-icls.zip` | 解压后按下方说明导入 |
+| JetBrains | `jetbrains/xcode-theme Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
+| JetBrains | `jetbrains/xcode-theme Dark.icls` | 同上 |
 
 选择主题：
 
 - VS Code：`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T` → `xcode-theme Light` 或 `xcode-theme Dark`。
-- PyCharm 插件：Settings → Appearance & Behavior → Appearance → Theme →
+- JetBrains 插件：Settings → Appearance & Behavior → Appearance → Theme →
   `Islands Light (xcode-theme)` 或 `Islands Dark (xcode-theme)`；编辑器配色会
   自动切换到 `xcode-theme Light/Dark`。
-- PyCharm .icls：Settings → Editor → Color Scheme → 选择 `xcode-theme Light/Dark`。
+- JetBrains .icls：Settings → Editor → Color Scheme → 选择 `xcode-theme Light/Dark`。
 
 更详细的安装说明见 [vscode/README.md](vscode/README.md) 和
-[pycharm/README.md](pycharm/README.md)。
+[jetbrains/README.md](jetbrains/README.md)。
 
 ## 配色
 
@@ -93,11 +93,11 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── extract_palette.py       # 解析 .xccolortheme → 代码 palette
 │   ├── extract_vscode_ui.py     # 解析 VS Code 2026 主题 → UI palette
 │   ├── vscode_theme.py          # 生成 VS Code 主题
-│   ├── jetbrains_scheme.py      # 生成 PyCharm .icls
+│   ├── jetbrains_scheme.py      # 生成 JetBrains .icls
 │   ├── build.py                 # 生成全部产物
 │   ├── package_vsix.py          # 打包 .vsix
-│   ├── package_pycharm.py       # 打包 PyCharm .icls zip
-│   ├── build_pycharm_plugin.py  # 打包 PyCharm Islands 插件
+│   ├── package_jetbrains_icls.py # 打包 JetBrains .icls zip
+│   ├── build_jetbrains_plugin.py # 打包 JetBrains Islands 插件
 │   ├── make_preview.py          # 生成预览图
 │   ├── make_icon.py             # 生成扩展图标
 │   └── validate.py              # 校验颜色 / JSON / XML / VSIX
@@ -106,11 +106,11 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── icon.png
 │   ├── themes/*.json
 │   └── README.md
-├── pycharm/
+├── jetbrains/
 │   ├── xcode-theme Light.icls
 │   ├── xcode-theme Dark.icls
 │   └── README.md
-├── pycharm-plugin/
+├── jetbrains-plugin/
 │   ├── META-INF/plugin.xml
 │   ├── colorSchemes/*.xml
 │   └── themes/*.theme.json
@@ -159,14 +159,14 @@ Visual Studio Code.app/Contents/Resources/app/extensions/
 
 两个平台的代码颜色都来自同一份 Xcode palette，避免“亮色一个样、暗色另一个样”。
 
-### 4. PyCharm 插件：Islands + Xcode
+### 4. JetBrains 插件：Islands + Xcode
 
-PyCharm 插件不是重新画一套 UI，而是复用内置 Islands 主题：
+JetBrains 插件不是重新画一套 UI，而是复用内置 Islands 主题：
 
 - `themes/xcode-theme-islands-light.theme.json` / `-dark` 通过 `parentTheme`
-  引用 PyCharm 2026.3 内置的 Islands 主题，只覆盖 `name` 和 `editorScheme`；
+  引用 JetBrains IDE 2026.3 内置的 Islands 主题，只覆盖 `name` 和 `editorScheme`；
 - `editorScheme` 指向插件内置的 `xcode-theme Light` / `xcode-theme Dark`；
-- 因此在 PyCharm 的 **Appearance → Theme** 里选择
+- 因此在 IDE 的 **Appearance → Theme** 里选择
   `Islands Light (xcode-theme)` 时，Islands 窗口样式保留，编辑器自动变成
   Xcode 配色。
 
@@ -196,16 +196,16 @@ python3 scripts/extract_palette.py
 # 1b. 从本机 VS Code 重新提取 2026 UI 配色（VS Code 升级后可用）
 python3 scripts/extract_vscode_ui.py
 
-# 2. 生成 VS Code 主题 + PyCharm 配色
+# 2. 生成 VS Code 主题 + JetBrains 配色
 python3 scripts/build.py
 
 # 3. 生成预览图（需要 Pillow）
 python3 scripts/make_preview.py
 
-# 4. 打包 VSIX、PyCharm .icls zip 与 PyCharm 插件
+# 4. 打包 VSIX、JetBrains .icls zip 与 JetBrains 插件
 python3 scripts/package_vsix.py
-python3 scripts/package_pycharm.py
-python3 scripts/build_pycharm_plugin.py
+python3 scripts/package_jetbrains_icls.py
+python3 scripts/build_jetbrains_plugin.py
 
 # 5. 校验
 python3 scripts/validate.py
@@ -220,7 +220,7 @@ python3 scripts/validate.py
 - **注释保持正体**：Xcode 默认不斜体注释，因此主题没有额外加斜体。
 - **系统符号用紫色**：`String`、`print`、`UUID` 这类系统符号与用户代码
   用不同色系，这是 Xcode 默认主题的重要特征。
-- **PyCharm 双形态**：插件复用 Islands UI 并自动应用 Xcode 编辑器配色，
+- **JetBrains 双形态**：插件复用 Islands UI 并自动应用 Xcode 编辑器配色，
   适合日常使用；独立 `.icls` 则跨 PyCharm/IntelliJ/CLion/GoLand 通用，
   适合只想要编辑器配色的场景。
 
@@ -228,8 +228,8 @@ python3 scripts/validate.py
 
 - **VS Code**：`1.80+`；UI 颜色以 VS Code `1.149.0` 的 2026 Light/Dark 为基准。
   更低版本会忽略不认识的 2026 颜色键，但代码配色仍然生效。
-- **PyCharm 插件**：2026.3（build 263，Islands UI）；依赖内置 Islands 主题。
-- **PyCharm .icls**：2023.3+；按 PyCharm 2026.3 的 `PyHighlighter` 键名核对。
+- **JetBrains 插件**：2026.3（build 263，Islands UI，PyCharm/IDEA/GoLand/WebStorm 等）；依赖内置 Islands 主题。
+- **JetBrains .icls**：2023.3+；按 PyCharm 2026.3 的 `PyHighlighter` 键名核对，其他 IDE 忽略 Python 专属属性。
 
 ## License
 

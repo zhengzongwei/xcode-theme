@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.zhengzongwei.xcode-theme</id>
   <name>xcode-theme</name>
-  <version>1.0.1</version>
+  <version>1.0.2</version>
   <vendor>zhengzongwei</vendor>
   <category>UI</category>
   <idea-version since-build="263" until-build="263.*" />
@@ -20,13 +20,18 @@
     <p>
       The editor palettes are extracted from Xcode 27.2 (27B52)
       <code>Default (Light)</code> / <code>Default (Dark)</code>.
-      The UI themes reference PyCharm's built-in Islands themes through
+      The UI themes reference the IDE's built-in Islands themes through
       <code>parentTheme</code>; no JetBrains theme assets are bundled.
     </p>
     <p>Unofficial project; not affiliated with Apple or JetBrains.</p>
   ]]></description>
 
   <change-notes><![CDATA[
+    <p><b>1.0.2</b></p>
+    <ul>
+      <li>Rename the distribution for all JetBrains IDEs (PyCharm, IntelliJ IDEA, GoLand, WebStorm, ...).</li>
+      <li>Same Islands + Xcode themes; supports any 2026.3 IDE with the Islands UI.</li>
+    </ul>
     <p><b>1.0.1</b></p>
     <ul>
       <li>Fix the plugin archive layout (wrap lib/ in the plugin directory).</li>

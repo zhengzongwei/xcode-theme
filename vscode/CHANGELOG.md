@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2 — 2026-12-07
+
+- Preview/README wording updated from PyCharm-only to JetBrains IDEs.
+- No VS Code theme color changes.
+
 ## 1.4.1 — 2026-12-03
 
 - 新图标：亮/暗分屏 + 左右花括号，使用 Xcode 的关键字色。

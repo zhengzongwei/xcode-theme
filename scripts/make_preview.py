@@ -418,7 +418,7 @@ def make_overview(palette: dict, vscode_ui: dict) -> Image.Image:
     )
     draw.text(
         (CANVAS_W / 2, 76),
-        "Xcode code colors  ·  VS Code 2026 UI  ·  PyCharm",
+        "Xcode code colors  ·  VS Code 2026 UI  ·  JetBrains IDEs",
         font=sub_font,
         fill=(96, 98, 106),
         anchor="mm",

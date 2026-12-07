@@ -26,11 +26,11 @@ VS Code 1.149 实机截图（2026 Light/Dark UI + Xcode 代码色）：
 
 ```bash
 # 在项目根目录执行
-code --install-extension dist/xcode-theme-1.4.1.vsix
+code --install-extension dist/xcode-theme-1.4.2.vsix
 ```
 
 也可以在 VS Code 的扩展面板右上角 `...` → **Install from VSIX...** 选择
-`dist/xcode-theme-1.4.1.vsix`。
+`dist/xcode-theme-1.4.2.vsix`。
 
 > 1.2.0 起扩展 ID 是 `zhengzongwei.xcode-theme`。如果安装过旧版
 > `zhengzongwei.xcode-27-theme`，请先卸载旧扩展再安装，避免两个扩展并存。
@@ -120,7 +120,7 @@ code --install-extension dist/xcode-theme-1.4.1.vsix
 ```bash
 python3 scripts/extract_palette.py     # 从本机 Xcode 重新提取代码 palette
 python3 scripts/extract_vscode_ui.py   # 从本机 VS Code 重新提取 2026 UI palette
-python3 scripts/build.py               # 生成 VS Code 主题与 PyCharm 配色
+python3 scripts/build.py               # 生成 VS Code 主题与 JetBrains 配色
 python3 scripts/package_vsix.py      # 打包 .vsix
 python3 scripts/validate.py          # 校验颜色、JSON、XML、VSIX
 ```
