@@ -1,0 +1,731 @@
+"""Generate the Typora CSS themes from the Xcode/VS Code palettes."""
+
+from __future__ import annotations
+
+from string import Template
+
+CSS_TEMPLATE = Template(
+    r"""/*
+ * xcode-theme · $label
+ * Code colors: Xcode 27.2 (27B52) Default ($label)
+ * UI colors: VS Code 2026 Light/Dark
+ * Unofficial theme; not affiliated with Apple.
+ */
+
+:root {
+    --bg-color: $bg;
+    --side-bar-bg-color: $sidebar;
+    --text-color: $text;
+    --control-text-color: $control;
+    --control-text-hover-color: $control_hover;
+    --select-text-bg-color: $selection;
+    --select-text-font-color: $text;
+    --search-select-bg-color: $selection;
+    --search-select-text-color: $text;
+    --active-file-bg-color: $active_bg;
+    --active-file-text-color: $active_fg;
+    --active-file-border-color: $primary;
+    --item-hover-bg-color: $hover_bg;
+    --item-hover-text-color: $text;
+    --primary-color: $primary;
+    --window-border: 1px solid $border;
+    --window-border-color: $border;
+    --rawblock-edit-panel-bd: $border;
+    --monospace: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    --xcode-bg: $bg;
+    --xcode-sidebar: $sidebar;
+    --xcode-text: $text;
+    --xcode-border: $border;
+    --xcode-border-strong: $border_strong;
+    --xcode-code-bg: $code_bg;
+    --xcode-inline-bg: $inline_bg;
+    --xcode-table-head: $table_head;
+    --xcode-table-alt: $table_alt;
+    --xcode-blockquote-bg: $blockquote_bg;
+    --xcode-muted: $muted;
+    --xcode-link: $link;
+    --xcode-inline-code: $inline_code;
+    --xcode-selection: $selection;
+    --xcode-current-line: $current_line;
+    --xcode-line-number: $line_number;
+    --xcode-mark-bg: $mark_bg;
+
+    --xcode-keyword: $keyword;
+    --xcode-string: $string;
+    --xcode-number: $number;
+    --xcode-comment: $comment;
+    --xcode-type: $type;
+    --xcode-type-system: $type_system;
+    --xcode-function: $function;
+    --xcode-variable: $variable;
+    --xcode-attribute: $attribute;
+    --xcode-preprocessor: $preprocessor;
+    --xcode-error: $error;
+    --xcode-success: $success;
+
+    --code-bg: $code_bg;
+    --inline-code-bg: $inline_bg;
+    --table-head-bg: $table_head;
+    --border-color: $border_strong;
+    --menu-bg: $menu_bg;
+    --menu-text: $menu_text;
+    --menu-border: $menu_border;
+    --menu-shadow: $menu_shadow;
+    --menu-item-hover: $menu_hover;
+    --menu-divider: $menu_border;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+html,
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+}
+
+content,
+#typora-source {
+    background: var(--bg-color);
+}
+
+#write {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 64px 96px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.75;
+    word-break: break-word;
+}
+
+@media (max-width: 900px) {
+    #write {
+        padding: 32px 28px 64px;
+    }
+}
+
+#write > :first-child {
+    margin-top: 0;
+}
+
+#write p,
+#write ul,
+#write ol,
+#write dl,
+#write table,
+#write blockquote,
+#write pre,
+#write .md-fences,
+#write .md-math-block {
+    margin-top: 0.9em;
+    margin-bottom: 0.9em;
+}
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+    color: var(--text-color);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 1.5em;
+    margin-bottom: 0.55em;
+    page-break-after: avoid;
+}
+
+#write h1 {
+    font-size: 2em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--xcode-border);
+}
+
+#write h2 {
+    font-size: 1.55em;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--xcode-border);
+}
+
+#write h3 {
+    font-size: 1.3em;
+}
+
+#write h4 {
+    font-size: 1.12em;
+}
+
+#write h5 {
+    font-size: 1em;
+}
+
+#write h6 {
+    font-size: 0.92em;
+    color: var(--xcode-muted);
+}
+
+#write strong {
+    font-weight: 650;
+}
+
+#write em {
+    font-style: italic;
+}
+
+#write del {
+    color: var(--xcode-muted);
+}
+
+#write a {
+    color: var(--xcode-link);
+    text-decoration: none;
+}
+
+#write a:hover {
+    text-decoration: underline;
+}
+
+#write hr {
+    border: 0;
+    border-top: 1px solid var(--xcode-border);
+    margin: 2em 0;
+}
+
+#write blockquote {
+    margin: 1.2em 0;
+    padding: 0.65em 1em;
+    border-left: 3px solid var(--xcode-border-strong);
+    border-radius: 0 6px 6px 0;
+    background: var(--xcode-blockquote-bg);
+    color: var(--xcode-muted);
+}
+
+#write blockquote p {
+    margin: 0.25em 0;
+}
+
+#write ul,
+#write ol {
+    padding-left: 1.7em;
+}
+
+#write li::marker {
+    color: var(--xcode-muted);
+}
+
+#write li > p {
+    margin: 0.3em 0;
+}
+
+#write .md-task-list-item > input {
+    accent-color: var(--primary-color);
+}
+
+#write code,
+#write tt {
+    font-family: var(--monospace);
+    font-size: 0.88em;
+    color: var(--xcode-inline-code);
+    background: var(--xcode-inline-bg);
+    border: 1px solid var(--xcode-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+#write .md-fences code,
+#write .md-fences tt,
+#write pre code {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    font-size: inherit;
+}
+
+#write pre,
+#write .md-fences {
+    font-family: var(--monospace);
+    background: var(--xcode-code-bg);
+    border: 1px solid var(--xcode-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.88em;
+    line-height: 1.6;
+    color: var(--text-color);
+    overflow-x: auto;
+}
+
+#write .md-fences {
+    margin: 1.2em 0;
+    padding: 14px 18px 14px 18px;
+}
+
+#write .md-fences .CodeMirror {
+    background: transparent;
+    color: var(--text-color);
+    font-family: var(--monospace);
+    font-size: inherit;
+    line-height: inherit;
+}
+
+#write .md-fences .CodeMirror-lines {
+    padding: 0;
+}
+
+#write .md-fences .CodeMirror pre {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+#write .md-fences .CodeMirror-gutters {
+    background: transparent;
+    border-right: 0;
+}
+
+#write .md-fences .CodeMirror-linenumber,
+#write .CodeMirror-linenumber {
+    color: var(--xcode-line-number);
+}
+
+#write .CodeMirror-cursor {
+    border-left: 2px solid var(--primary-color);
+}
+
+#write .CodeMirror-activeline-background,
+#write .CodeMirror-activeline .CodeMirror-linebackground {
+    background: var(--xcode-current-line);
+}
+
+/* Code token colors (code fences) */
+.cm-s-inner .cm-keyword,
+.cm-s-inner .cm-atom,
+.cm-s-typora-default .cm-keyword,
+.cm-s-typora-default .cm-atom {
+    color: var(--xcode-keyword);
+}
+
+.cm-s-inner .cm-string,
+.cm-s-inner .cm-string-2,
+.cm-s-typora-default .cm-string {
+    color: var(--xcode-string);
+}
+
+.cm-s-inner .cm-number,
+.cm-s-typora-default .cm-number {
+    color: var(--xcode-number);
+}
+
+.cm-s-inner .cm-comment,
+.cm-s-inner.cm-comment,
+.cm-s-typora-default .cm-comment,
+.cm-s-typora-default .cm-code {
+    color: var(--xcode-comment);
+}
+
+.cm-s-inner .cm-def,
+.cm-s-inner .cm-property,
+.cm-s-typora-default .cm-property {
+    color: var(--xcode-function);
+}
+
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-variable-2,
+.cm-s-typora-default .cm-variable,
+.cm-s-typora-default .cm-variable-2 {
+    color: var(--xcode-variable);
+}
+
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-type,
+.cm-s-inner .cm-qualifier,
+.cm-s-typora-default .cm-type,
+.cm-s-typora-default .cm-qualifier {
+    color: var(--xcode-type);
+}
+
+.cm-s-inner .cm-builtin {
+    color: var(--xcode-type-system);
+}
+
+.cm-s-inner .cm-tag,
+.cm-s-typora-default .cm-tag {
+    color: var(--xcode-keyword);
+}
+
+.cm-s-inner .cm-attribute {
+    color: var(--xcode-attribute);
+}
+
+.cm-s-inner .cm-meta,
+.cm-s-typora-default .cm-meta {
+    color: var(--xcode-preprocessor);
+}
+
+.cm-s-inner .cm-link,
+.cm-s-typora-default .cm-link {
+    color: var(--xcode-link);
+}
+
+.cm-s-inner .cm-operator,
+.cm-s-inner .cm-bracket,
+.cm-s-inner .cm-punctuation,
+.cm-s-typora-default .cm-operator,
+.cm-s-typora-default .cm-bracket {
+    color: var(--text-color);
+}
+
+.cm-s-inner .cm-error,
+.cm-s-typora-default .cm-error,
+.cm-s-inner .cm-negative {
+    color: var(--xcode-error);
+}
+
+.cm-s-inner .cm-positive {
+    color: var(--xcode-success);
+}
+
+.cm-s-inner .cm-header,
+.cm-s-typora-default .cm-header {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* Source mode */
+#typora-source,
+#typora-source .CodeMirror,
+.cm-s-typora-default {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.cm-s-typora-default .CodeMirror-cursor {
+    border-left: 2px solid var(--primary-color);
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: var(--xcode-current-line);
+}
+
+.CodeMirror-selected,
+.CodeMirror-selectedtext {
+    background: var(--xcode-selection) !important;
+    color: var(--text-color) !important;
+    text-shadow: none;
+}
+
+::selection {
+    background: var(--xcode-selection);
+    color: var(--text-color);
+    text-shadow: none;
+}
+
+/* Tables */
+#write table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    margin: 1.2em 0;
+    font-size: 0.95em;
+}
+
+#write table th,
+#write table td {
+    border: 1px solid var(--xcode-border-strong);
+    padding: 7px 12px;
+    text-align: left;
+}
+
+#write table th {
+    background: var(--xcode-table-head);
+    font-weight: 600;
+}
+
+#write table tr:nth-child(2n) td {
+    background: var(--xcode-table-alt);
+}
+
+#write table tr:hover td {
+    background: var(--item-hover-bg-color);
+}
+
+/* Mark / kbd / footnotes */
+#write mark {
+    background: var(--xcode-mark-bg);
+    color: inherit;
+    padding: 0 0.12em;
+    border-radius: 2px;
+}
+
+#write kbd {
+    font-family: var(--monospace);
+    font-size: 0.82em;
+    padding: 1px 6px;
+    color: var(--text-color);
+    background: var(--xcode-inline-bg);
+    border: 1px solid var(--xcode-border-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+}
+
+#write .footnotes,
+#write .footnote-line {
+    color: var(--xcode-muted);
+    font-size: 0.9em;
+}
+
+#write sup.md-footnote {
+    background: var(--xcode-inline-bg);
+    color: var(--xcode-link);
+}
+
+/* Sidebar */
+#typora-sidebar,
+#typora-sidebar .sidebar-content,
+#typora-sidebar .sidebar-content-content,
+#typora-sidebar #file-library,
+#typora-sidebar #outline-content {
+    background: var(--side-bar-bg-color);
+    color: var(--text-color);
+}
+
+#typora-sidebar {
+    border-right: 1px solid var(--window-border-color);
+}
+
+#typora-sidebar .sidebar-footer {
+    background: var(--side-bar-bg-color);
+    border-top: 1px solid var(--window-border-color);
+    color: var(--control-text-color);
+}
+
+#typora-sidebar .file-list-item,
+#typora-sidebar .file-node-content {
+    color: var(--text-color);
+    border-radius: 4px;
+}
+
+#typora-sidebar .file-list-item:hover,
+#typora-sidebar .file-node-content:hover,
+#typora-sidebar .file-node-content:hover .file-node-background {
+    background: var(--item-hover-bg-color);
+    color: var(--item-hover-text-color);
+}
+
+#typora-sidebar .file-list-item.active,
+#typora-sidebar .file-node-content.active,
+#typora-sidebar .file-node-content.active .file-node-background {
+    background: var(--active-file-bg-color);
+    color: var(--active-file-text-color);
+}
+
+#typora-sidebar .file-list-item.active {
+    border-left: 2px solid var(--active-file-border-color);
+}
+
+#typora-sidebar .file-list-item-parent-loc,
+#typora-sidebar .file-list-item-summary,
+#typora-sidebar .file-list-item-time,
+#typora-sidebar .file-info-field,
+#typora-sidebar .file-info-field-value {
+    color: var(--xcode-muted);
+}
+
+#typora-sidebar .info-panel-tab:hover,
+#typora-sidebar .sidebar-tabs .tab:hover {
+    color: var(--control-text-hover-color);
+}
+
+#typora-sidebar .active-tab-files #info-panel-tab-file,
+#typora-sidebar .active-tab-outline #info-panel-tab-outline {
+    color: var(--primary-color);
+}
+
+#typora-sidebar .outline-item.active,
+#typora-sidebar .outline-item:hover {
+    color: var(--primary-color);
+}
+
+#typora-sidebar .outline-item.active {
+    background: var(--active-file-bg-color);
+    border-radius: 4px;
+}
+
+#typora-sidebar .sidebar-footer-item:hover,
+#typora-sidebar .sidebar-footer-item:focus {
+    color: var(--control-text-hover-color);
+}
+
+/* Search / notifications / menus */
+#md-searchpanel,
+#md-notification,
+#typora-quick-open,
+.typora-quick-open-item,
+.modal-content,
+.dropdown-menu,
+.megamenu-menu {
+    background: var(--menu-bg);
+    color: var(--menu-text);
+    border-color: var(--menu-border);
+}
+
+#md-searchpanel,
+#md-notification {
+    border-bottom: 1px solid var(--menu-border);
+}
+
+#md-searchpanel input,
+#typora-quick-open input,
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--menu-border);
+}
+
+#typora-quick-open {
+    border: 1px solid var(--menu-border);
+    border-radius: 8px;
+    box-shadow: var(--menu-shadow);
+}
+
+.typora-quick-open-item:hover,
+.typora-quick-open-item.active,
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+    background: var(--menu-item-hover);
+    color: var(--menu-text);
+}
+
+.modal-content {
+    border: 1px solid var(--menu-border);
+    box-shadow: var(--menu-shadow);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--menu-border);
+}
+
+/* Footer / status */
+footer.ty-footer {
+    background: transparent;
+    border-top: 1px solid var(--xcode-border);
+    color: var(--control-text-color);
+}
+
+footer.ty-footer .footer-item:hover,
+footer.ty-footer .footer-btn:hover {
+    color: var(--control-text-hover-color);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 10px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $scrollbar;
+    background-clip: padding-box;
+    border-left: 4px solid transparent;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: $scrollbar_hover;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Print keeps a light page even for the dark theme */
+@media print {
+    html,
+    body,
+    content,
+    #write {
+        background: #FFFFFF !important;
+        color: #262626 !important;
+    }
+}
+"""
+)
+
+
+def build_css(mode: str, palette: dict, vscode_ui: dict) -> str:
+    theme = palette["themes"][mode]
+    roles = theme["roles"]
+    editor = theme["editor"]
+    ui = vscode_ui[mode]
+    is_light = mode == "light"
+
+    border = ui.get("sideBar.border", "#E4E5E6")
+    colors = {
+        "label": "Light" if is_light else "Dark",
+        "bg": editor["background"],
+        "sidebar": ui.get("sideBar.background", "#FAFAFD"),
+        "text": roles["plain"],
+        "control": ui.get("statusBar.foreground", "#606060"),
+        "control_hover": ui.get("foreground", "#202020"),
+        "selection": editor["selection"],
+        "active_bg": ui.get("list.activeSelectionBackground", "#00000025"),
+        "active_fg": ui.get("list.activeSelectionForeground", "#202020"),
+        "hover_bg": ui.get("list.hoverBackground", "#00000014"),
+        "primary": ui.get("button.background", ui.get("focusBorder", "#0069CC")),
+        "border": border,
+        "border_strong": ui.get("editorWidget.border", border),
+        "code_bg": "#F4F4F7" if is_light else "#232327",
+        "inline_bg": "#F0F0F3" if is_light else "#2C2C31",
+        "table_head": "#F4F4F7" if is_light else "#232327",
+        "table_alt": "#FAFAFD" if is_light else "#232327",
+        "blockquote_bg": "#F8F8FB" if is_light else "#232326",
+        "muted": roles["comment"],
+        "link": roles["url"],
+        "inline_code": roles["markupCode"] if is_light else roles["keyword"],
+        "current_line": editor["currentLine"],
+        "line_number": "#97979C" if is_light else "#6C7986",
+        "mark_bg": "#FFD60A66" if is_light else "#FFD60A40",
+        "menu_bg": ui.get("menu.background", ui.get("panel.background", "#FAFAFD")),
+        "menu_text": ui.get("menu.foreground", ui.get("foreground", "#202020")),
+        "menu_border": ui.get("menu.border", border),
+        "menu_hover": ui.get("menu.selectionBackground", "#0069CC1A"),
+        "menu_shadow": "0 4px 16px rgba(0, 0, 0, 0.10)"
+        if is_light
+        else "0 8px 24px rgba(0, 0, 0, 0.45)",
+        "scrollbar": "#00000026" if is_light else "#FFFFFF26",
+        "scrollbar_hover": "#00000040" if is_light else "#FFFFFF40",
+        "keyword": roles["keyword"],
+        "string": roles["string"],
+        "number": roles["number"],
+        "comment": roles["comment"],
+        "type": roles["type"],
+        "type_system": roles["typeSystem"],
+        "function": roles["function"],
+        "variable": roles["variable"],
+        "attribute": roles["attribute"],
+        "preprocessor": roles["preprocessor"],
+        "error": "#D70015" if is_light else "#FF6B60",
+        "success": "#1A7F37" if is_light else "#30D158",
+    }
+    return CSS_TEMPLATE.substitute(colors)

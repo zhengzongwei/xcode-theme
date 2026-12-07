@@ -17,6 +17,7 @@ PALETTE_PATH = ROOT / "palette" / "xcode-27.2.json"
 VSCODE_DIR = ROOT / "vscode"
 VSCODE_UI_PATH = ROOT / "palette" / "vscode-2026-ui.json"
 JETBRAINS_DIR = ROOT / "jetbrains"
+TYPORA_DIR = ROOT / "typora"
 DIST_DIR = ROOT / "dist"
 
 HEX_COLOR = re.compile(r"^#?(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
@@ -446,6 +447,55 @@ def validate_vsix() -> str | None:
     return f"{path.name} ({path.stat().st_size / 1024:.1f} KiB)"
 
 
+def validate_typora(palette: dict) -> str | None:
+    required = (
+        ":root",
+        "--bg-color",
+        "--xcode-keyword",
+        "#write",
+        "#typora-sidebar",
+        ".md-fences",
+        ".cm-s-inner .cm-keyword",
+    )
+    for mode in ("light", "dark"):
+        path = TYPORA_DIR / f"xcode-theme-{mode}.css"
+        check(path.is_file(), f"missing Typora theme {path.name}")
+        if not path.is_file():
+            continue
+        text = path.read_text()
+        for token in required:
+            check(token in text, f"{path.name}: missing {token}")
+        check("$" not in text, f"{path.name}: unresolved template placeholder")
+        check(text.count("{") == text.count("}"), f"{path.name}: unbalanced braces")
+        check(
+            f"--bg-color: {palette['themes'][mode]['editor']['background']};" in text,
+            f"{path.name}: background does not match the Xcode palette",
+        )
+        check(
+            f"--xcode-keyword: {palette['themes'][mode]['roles']['keyword']};" in text,
+            f"{path.name}: keyword color does not match the Xcode palette",
+        )
+        check(
+            f"--xcode-string: {palette['themes'][mode]['roles']['string']};" in text,
+            f"{path.name}: string color does not match the Xcode palette",
+        )
+
+    archive = DIST_DIR / "xcode-theme-typora.zip"
+    check(archive.is_file(), "missing Typora theme ZIP")
+    if archive.is_file():
+        with zipfile.ZipFile(archive) as zf:
+            names = set(zf.namelist())
+            for name in (
+                "xcode-theme-light.css",
+                "xcode-theme-dark.css",
+                "README.md",
+                "LICENSE",
+            ):
+                check(name in names, f"{archive.name}: missing {name}")
+        return f"{archive.name} ({archive.stat().st_size / 1024:.1f} KiB)"
+    return None
+
+
 def validate_jetbrains_icls() -> str | None:
     candidates = sorted(DIST_DIR.glob("xcode-theme-icls.zip"))
     if not candidates:
@@ -544,6 +594,7 @@ def main() -> int:
     vsix = validate_vsix()
     jetbrains_icls = validate_jetbrains_icls()
     jetbrains_plugin = validate_jetbrains_plugin()
+    typora = validate_typora(palette)
 
     if errors:
         print(f"FAILED with {len(errors)} error(s):")
@@ -563,6 +614,8 @@ def main() -> int:
         print(f"JetBrains: {jetbrains_icls}")
     if jetbrains_plugin:
         print(f"JetBrains: {jetbrains_plugin}")
+    if typora:
+        print(f"Typora   : {typora}")
     print("OK")
     return 0
 

@@ -1,7 +1,7 @@
 # xcode-theme
 
-`xcode-theme` 是一套基于 **Xcode 27.2** 默认代码配色的编辑器主题，同时支持 **VS Code** 与
-**JetBrains IDEs（PyCharm / IntelliJ IDEA / GoLand / WebStorm 等）**，包含亮色与暗色两个版本。
+`xcode-theme` 是一套基于 **Xcode 27.2** 默认代码配色的编辑器主题，同时支持 **VS Code**、**JetBrains IDEs（PyCharm / IntelliJ IDEA / GoLand / WebStorm 等）**
+与 **Typora**，包含亮色与暗色两个版本。
 
 **代码配色**直接用脚本从 Xcode 自带的
 `Default (Light).xccolortheme` / `Default (Dark).xccolortheme` 解析，
@@ -20,17 +20,17 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 ## 特性
 
 - **亮 / 暗双主题**，分别对应 Xcode 的 `Default (Light)` 与 `Default (Dark)`。
-- **两个平台**：
+- **三个平台**：
   - VS Code 扩展，可直接安装 `.vsix`；
-  - JetBrains 插件，提供 **Islands Light/Dark + Xcode 配色** 的 UI 主题；
-  - 另附独立 `.icls`，通过 *Import Scheme* 导入。
+  - JetBrains 插件，提供 **Islands Light/Dark + Xcode 配色** 的 UI 主题，另附独立 `.icls`；
+  - Typora 亮/暗 CSS 主题，覆盖 Markdown 预览、代码块、侧边栏和源码模式。
 - **VS Code 原生 UI + Xcode 代码色**：工作台使用 VS Code 2026 亮/暗主题的
   UI 颜色；编辑器背景、选区、当前行、行号和语法颜色使用 Xcode。
 - **区分系统符号与项目符号**：SDK 类型/函数/变量使用 Xcode 的紫色系，
   自定义类型/函数/变量使用青绿色系。
 - **覆盖完整**：关键字、字符串、数字、注释、文档注释、属性、宏、
   Markdown、HTML/CSS、终端 ANSI、Diff、Git 装饰、语义高亮。
-- **可复现**：同一份 palette 生成两个平台的配色；Xcode 升级后可重新提取。
+- **可复现**：同一份 palette 生成三个平台的配色；Xcode 升级后可重新提取。
 
 ## 快速开始
 
@@ -43,6 +43,9 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 | JetBrains .icls（备用） | `dist/xcode-theme-icls.zip` | 解压后按下方说明导入 |
 | JetBrains | `jetbrains/xcode-theme Light.icls` | Settings → Editor → Color Scheme → 齿轮 → Import Scheme |
 | JetBrains | `jetbrains/xcode-theme Dark.icls` | 同上 |
+| Typora | `dist/xcode-theme-typora.zip` | 解压到 Typora 主题目录 |
+| Typora | `typora/xcode-theme-light.css` | Preferences → Appearance → Open Theme Folder |
+| Typora | `typora/xcode-theme-dark.css` | 同上 |
 
 选择主题：
 
@@ -51,9 +54,10 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
   `Islands Light (xcode-theme)` 或 `Islands Dark (xcode-theme)`；编辑器配色会
   自动切换到 `xcode-theme Light/Dark`。
 - JetBrains .icls：Settings → Editor → Color Scheme → 选择 `xcode-theme Light/Dark`。
+- Typora：菜单 **Themes** → `xcode-theme-light` / `xcode-theme-dark`。
 
-更详细的安装说明见 [vscode/README.md](vscode/README.md) 和
-[jetbrains/README.md](jetbrains/README.md)。
+更详细的安装说明见 [vscode/README.md](vscode/README.md)、
+[jetbrains/README.md](jetbrains/README.md) 和 [typora/README.md](typora/README.md)。
 
 ## 配色
 
@@ -98,6 +102,8 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── package_vsix.py          # 打包 .vsix
 │   ├── package_jetbrains_icls.py # 打包 JetBrains .icls zip
 │   ├── build_jetbrains_plugin.py # 打包 JetBrains Islands 插件
+│   ├── build_typora.py          # 生成 Typora CSS 主题
+│   ├── typora_theme.py          # Typora CSS 模板
 │   ├── make_preview.py          # 生成预览图
 │   ├── make_icon.py             # 生成扩展图标
 │   └── validate.py              # 校验颜色 / JSON / XML / VSIX
@@ -114,6 +120,10 @@ VS Code 1.149 实机效果（2026 Light/Dark UI + Xcode 代码色）：
 │   ├── META-INF/plugin.xml
 │   ├── colorSchemes/*.xml
 │   └── themes/*.theme.json
+├── typora/
+│   ├── xcode-theme-light.css
+│   ├── xcode-theme-dark.css
+│   └── README.md
 ├── preview/                     # README 预览图
 ├── dist/                        # 打包产物
 └── README.md
@@ -149,7 +159,7 @@ Visual Studio Code.app/Contents/Resources/app/extensions/
 `scripts/extract_vscode_ui.py` 递归合并 include 链，只取工作台 `colors`，
 输出 `palette/vscode-2026-ui.json`。
 
-### 3. 生成两个平台的配置
+### 3. 生成各平台的配置
 
 - `scripts/vscode_theme.py` 以 2026 UI 为底，覆盖编辑器表面（背景、选区、
   当前行、行号、缩进线）和语法/语义颜色为 Xcode，然后生成主题 JSON。
@@ -157,7 +167,7 @@ Visual Studio Code.app/Contents/Resources/app/extensions/
   `TEXT`、`SELECTION_BACKGROUND`、`CARET_ROW_COLOR` 等编辑器颜色，
   以及 `DEFAULT_*`、`PY.*` 语法属性。
 
-两个平台的代码颜色都来自同一份 Xcode palette，避免“亮色一个样、暗色另一个样”。
+各平台的代码颜色都来自同一份 Xcode palette，避免“亮色一个样、暗色另一个样”。
 
 ### 4. JetBrains 插件：Islands + Xcode
 
@@ -173,7 +183,18 @@ JetBrains 插件不是重新画一套 UI，而是复用内置 Islands 主题：
 插件优先级：选择 UI 主题自动切换编辑器方案；如果手动改回别的配色，
 需要重新选择一次主题或手动选 `xcode-theme`。
 
-### 5. 校验
+### 5. Typora：CSS 主题
+
+Typora 使用单文件 CSS 主题。`scripts/typora_theme.py` 用同一份 palette 生成：
+
+- `typora/xcode-theme-light.css`
+- `typora/xcode-theme-dark.css`
+
+编辑器背景、代码块 token 颜色、当前行、选区、行号来自 Xcode；侧边栏、菜单、
+搜索框等使用 VS Code 2026 Light/Dark 的 UI 颜色。暗色主题通过深色背景让
+Typora 自动识别为 dark theme。
+
+### 6. 校验
 
 ```bash
 python3 scripts/validate.py
@@ -185,7 +206,8 @@ python3 scripts/validate.py
 - VS Code 2026 UI palette 是否完整、主题是否同时使用了 2026 UI 与 Xcode 代码色；
 - VS Code JSON 的合法性、颜色格式、必要作用域；
 - `.icls` XML 结构、父方案、颜色格式与关键属性；
-- `.vsix` 包内是否包含 manifest、主题、图标等。
+- Typora CSS 是否包含完整的变量、代码块 token 规则和括号是否平衡；
+- `.vsix`、JetBrains 插件和 Typora zip 的包内结构。
 
 ## 重新生成
 
@@ -202,10 +224,11 @@ python3 scripts/build.py
 # 3. 生成预览图（需要 Pillow）
 python3 scripts/make_preview.py
 
-# 4. 打包 VSIX、JetBrains .icls zip 与 JetBrains 插件
+# 4. 打包 VSIX、JetBrains .icls zip、JetBrains 插件与 Typora zip
 python3 scripts/package_vsix.py
 python3 scripts/package_jetbrains_icls.py
 python3 scripts/build_jetbrains_plugin.py
+python3 scripts/build_typora.py
 
 # 5. 校验
 python3 scripts/validate.py
@@ -223,6 +246,9 @@ python3 scripts/validate.py
 - **JetBrains 双形态**：插件复用 Islands UI 并自动应用 Xcode 编辑器配色，
   适合日常使用；独立 `.icls` 则跨 PyCharm/IntelliJ/CLion/GoLand 通用，
   适合只想要编辑器配色的场景。
+- **Typora 用 CSS 变量映射**：Typora 没有工作台概念，因此用 2026 UI 的
+  侧边栏/菜单颜色搭配 Xcode 的编辑器与代码 token 颜色；代码块和源码模式
+  使用同一套 `.cm-*` 映射。
 
 ## 兼容性
 
@@ -230,6 +256,8 @@ python3 scripts/validate.py
   更低版本会忽略不认识的 2026 颜色键，但代码配色仍然生效。
 - **JetBrains 插件**：2026.3（build 263，Islands UI，PyCharm/IDEA/GoLand/WebStorm 等）；依赖内置 Islands 主题。
 - **JetBrains .icls**：2023.3+；按 PyCharm 2026.3 的 `PyHighlighter` 键名核对，其他 IDE 忽略 Python 专属属性。
+- **Typora**：1.x（按 Typora 1.14.18 的主题 CSS 结构核对）；亮/暗主题在
+  **Themes** 菜单手动选择。
 
 ## License
 
