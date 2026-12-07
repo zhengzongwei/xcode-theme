@@ -192,11 +192,13 @@ content,
 
 #write a {
     color: var(--xcode-link);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
 }
 
 #write a:hover {
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
 #write hr {
@@ -220,19 +222,54 @@ content,
 
 #write ul,
 #write ol {
-    padding-left: 1.7em;
+    padding-left: 1.75em;
 }
 
-#write li::marker {
-    color: var(--xcode-muted);
+#write ul {
+    list-style-type: disc;
+}
+
+#write ul ul {
+    list-style-type: circle;
+}
+
+#write ul ul ul {
+    list-style-type: square;
+}
+
+#write ol {
+    list-style-type: decimal;
+}
+
+#write ol ol {
+    list-style-type: lower-alpha;
+}
+
+#write li {
+    margin: 0.2em 0;
+}
+
+#write ul > li::marker {
+    color: var(--primary-color);
+    font-size: 0.9em;
+}
+
+#write ol > li::marker {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
 #write li > p {
-    margin: 0.3em 0;
+    margin: 0.2em 0;
 }
 
 #write .md-task-list-item > input {
     accent-color: var(--primary-color);
+}
+
+#write .md-task-list-item > input:checked ~ p {
+    color: var(--xcode-muted);
 }
 
 #write code,
@@ -592,19 +629,24 @@ content,
 }
 
 /* Tables */
+#write .table-wrapper {
+    overflow-x: auto;
+}
+
 #write table {
     border-collapse: collapse;
     border-spacing: 0;
     width: 100%;
-    margin: 1.2em 0;
-    font-size: 0.95em;
+    margin: 1em 0;
+    font-size: 0.92em;
+    line-height: 1.55;
 }
 
 #write table th,
 #write table td {
     border: 1px solid var(--xcode-border-strong);
-    padding: 6px 10px;
-    text-align: left;
+    padding: 7px 10px;
+    vertical-align: top;
 }
 
 #write table th {
@@ -612,12 +654,75 @@ content,
     font-weight: 600;
 }
 
-#write table tr:nth-child(2n) td {
+#write table tbody tr:nth-child(2n) td {
     background: var(--xcode-table-alt);
 }
 
-#write table tr:hover td {
+#write table tbody tr:hover td {
     background: var(--item-hover-bg-color);
+}
+
+#write table code {
+    font-size: 0.86em;
+}
+
+/* GitHub-style alerts in Typora */
+#write .md-alert {
+    margin: 0.9em 0;
+    padding: 0.55em 0.9em;
+    border: 0;
+    border-left: 3px solid var(--primary-color);
+    border-radius: 0;
+    background: var(--xcode-blockquote-bg);
+}
+
+#write .md-alert-note {
+    border-left-color: var(--primary-color);
+}
+
+#write .md-alert-tip {
+    border-left-color: var(--xcode-success);
+}
+
+#write .md-alert-important {
+    border-left-color: var(--xcode-keyword);
+}
+
+#write .md-alert-warning {
+    border-left-color: var(--xcode-attribute);
+}
+
+#write .md-alert-caution {
+    border-left-color: var(--xcode-error);
+}
+
+#write .md-alert-text {
+    font-weight: 600;
+}
+
+#write .md-alert-text-note {
+    color: var(--primary-color);
+}
+
+#write .md-alert-text-tip {
+    color: var(--xcode-success);
+}
+
+#write .md-alert-text-important {
+    color: var(--xcode-keyword);
+}
+
+#write .md-alert-text-warning {
+    color: var(--xcode-attribute);
+}
+
+#write .md-alert-text-caution {
+    color: var(--xcode-error);
+}
+
+#write img {
+    max-width: 100%;
+    height: auto;
 }
 
 /* Mark / kbd / footnotes */
@@ -868,7 +973,7 @@ def build_css(mode: str, palette: dict, vscode_ui: dict) -> str:
         "border_strong": "#D9D9DE" if is_light else "#3A3A3C",
         "code_bg": "#F5F5F5" if is_light else "#1F1F24",
         "inline_bg": "#F2F2F2" if is_light else "#2A2A30",
-        "table_head": "#F7F7F7" if is_light else "#232327",
+        "table_head": "#F2F2F2" if is_light else "#2A2A30",
         "table_alt": "#FAFAFA" if is_light else "#232327",
         "blockquote_bg": "#F8F8FB" if is_light else "#232326",
         "muted": roles["comment"],
