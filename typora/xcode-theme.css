@@ -33,9 +33,9 @@
     --xcode-border-strong: #D9D9DE;
     --xcode-code-bg: #F5F5F5;
     --xcode-inline-bg: #F2F2F2;
-    --xcode-table-head: #F7F7F7;
-    --xcode-table-alt: #FAFAFA;
-    --xcode-table-border: #D0D0D5;
+    --xcode-table-head: transparent;
+    --xcode-table-alt: #F7F7F7;
+    --xcode-table-border: #D8D8D8;
     --xcode-blockquote-bg: #F8F8FB;
     --xcode-muted: #5D6C79;
     --xcode-link: #0E0EFF;
@@ -60,7 +60,7 @@
 
     --code-bg: #F5F5F5;
     --inline-code-bg: #F2F2F2;
-    --table-head-bg: #F7F7F7;
+    --table-head-bg: transparent;
     --border-color: #D9D9DE;
     --menu-bg: #FAFAFD;
     --menu-text: #202020;
@@ -971,7 +971,7 @@ footer.ty-footer .footer-btn:hover {
         --xcode-border-strong: #3A3A3C;
         --xcode-code-bg: #1F1F24;
         --xcode-inline-bg: #2A2A30;
-        --xcode-table-head: #2A2A30;
+        --xcode-table-head: transparent;
         --xcode-table-alt: #232327;
         --xcode-table-border: #3A3A3C;
         --xcode-blockquote-bg: #232326;
@@ -998,7 +998,7 @@ footer.ty-footer .footer-btn:hover {
 
         --code-bg: #1F1F24;
         --inline-code-bg: #2A2A30;
-        --table-head-bg: #2A2A30;
+        --table-head-bg: transparent;
         --border-color: #3A3A3C;
         --menu-bg: #202122;
         --menu-text: #BFBFBF;
